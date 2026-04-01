@@ -13,7 +13,7 @@ const About = () => {
     {
       icon: <FiBook />,
       title: 'My Studies',
-      description: 'Currently pursuing Computer Science at Varsity College Midrand, where I\'m exploring programming, problem-solving, and the endless possibilities of technology.'
+      description: 'Currently pursuing Computer Science at Emeris University Midrand, where I\'m exploring programming, problem-solving, and the endless possibilities of technology.'
     },
     {
       icon: <FiHeart />,

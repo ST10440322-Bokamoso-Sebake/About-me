@@ -10,35 +10,35 @@ const Journey = () => {
       title: 'A Creative Beginning',
       description: 'Started exploring my creative side through crochet, discovering a passion for handmade crafts and creative expression.',
       icon: <FiHeart />,
-      color: '#8B5CF6'
+      color: 'var(--primary)'
     },
     {
       year: '2020-2022',
       title: 'Growth & Learning',
       description: 'Continued developing my creative skills while exploring technology and discovering my interest in Computer Science.',
       icon: <FiBook />,
-      color: '#A78BFA'
+      color: 'var(--secondary)'
     },
     {
       year: '2023',
       title: 'Academic Journey',
-      description: 'Enrolled in Computer Science at Varsity College Midrand, beginning my formal education in technology and programming.',
+      description: 'Enrolled in Computer Science at Emeris University Midrand, beginning my formal education in technology and programming.',
       icon: <FiCode />,
-      color: '#C084FC'
+      color: 'var(--accent)'
     },
     {
       year: '2024',
       title: 'Balancing Act',
       description: 'Successfully balancing my studies with personal interests, learning the importance of maintaining a well-rounded life.',
       icon: <FiTarget />,
-      color: '#DDD6FE'
+      color: 'var(--primary)'
     },
     {
       year: 'Present',
       title: 'Continuous Growth',
       description: 'Continuing to learn, grow, and explore new opportunities while staying true to my values and interests.',
       icon: <FiZap />,
-      color: '#8B5CF6'
+      color: 'var(--secondary)'
     }
   ];
 
