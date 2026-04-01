@@ -9,6 +9,7 @@ const Footer = () => {
     { name: 'About', href: '#about' },
     { name: 'Interests', href: '#interests' },
     { name: 'Journey', href: '#journey' },
+    { name: 'Projects', href: '#projects' },
     { name: 'Skills', href: '#skills' },
     { name: 'Contact', href: '#contact' }
   ];
@@ -27,7 +28,7 @@ const Footer = () => {
           <div className="footer-section footer-brand">
             <h3 className="footer-logo gradient-text">Bokamoso Sebake</h3>
             <p className="footer-tagline">
-              Computer Science Student | Creative Enthusiast | Animal Lover
+              Student Head of IT | Computer Science | Voice Member & Leader
             </p>
             <p className="footer-description">
               A passionate individual exploring the intersection of technology, creativity, and personal growth.
@@ -66,8 +67,8 @@ const Footer = () => {
             <ul className="footer-contact">
               <li>
                 <FiMail className="footer-icon" />
-                <a href="mailto:rainbow11272005@gmail.com" className="footer-link">
-                  rainbow11272005@gmail.com
+                <a href="mailto:bokamoso27sebake@gmail.com" className="footer-link">
+                  bokamoso27sebake@gmail.com
                 </a>
               </li>
               <li>
