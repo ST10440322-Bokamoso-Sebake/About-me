@@ -41,7 +41,7 @@ const Hero = () => {
       }
 
       draw() {
-        ctx.fillStyle = `rgba(139, 92, 246, ${this.opacity})`;
+        ctx.fillStyle = `rgba(14, 165, 233, ${this.opacity})`;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
@@ -121,7 +121,7 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.8 }}
           >
-            Computer Science Student | Creative Enthusiast | Animal Lover
+            Student Head of IT | Computer Science | Voice Member & Leader
           </motion.h2>
 
           <motion.p
@@ -153,18 +153,18 @@ const Hero = () => {
             transition={{ delay: 0.7, duration: 0.8 }}
           >
             <div className="stat-item">
-              <h3 className="stat-number gradient-text">20</h3>
-              <p className="stat-label">Years Old</p>
+              <h3 className="stat-number gradient-text">IT Head</h3>
+              <p className="stat-label">In CS</p>
+            </div>
+            <div className="stat-divider"></div>
+            <div className="stat-item">
+              <h3 className="stat-number gradient-text">Voice</h3>
+              <p className="stat-label">Member</p>
             </div>
             <div className="stat-divider"></div>
             <div className="stat-item">
               <h3 className="stat-number gradient-text">Midrand</h3>
               <p className="stat-label">South Africa</p>
-            </div>
-            <div className="stat-divider"></div>
-            <div className="stat-item">
-              <h3 className="stat-number gradient-text">CS</h3>
-              <p className="stat-label">Student</p>
             </div>
           </motion.div>
         </motion.div>

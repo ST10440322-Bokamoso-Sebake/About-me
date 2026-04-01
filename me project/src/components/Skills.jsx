@@ -7,50 +7,50 @@ const Skills = () => {
   const skillCategories = [
     {
       icon: <FiCode />,
-      title: 'Technical Skills',
-      color: '#8B5CF6',
+      title: 'Technical Mastery',
+      color: 'var(--primary)',
       skills: [
-        'Programming',
-        'Problem Solving',
+        'Advanced Programming',
+        'Data Structures & Algorithms',
         'Web Development',
-        'Data Structures',
-        'Algorithms'
-      ]
-    },
-    {
-      icon: <FiPenTool />,
-      title: 'Creative Skills',
-      color: '#A78BFA',
-      skills: [
-        'Crochet Design',
-        'Creative Thinking',
-        'Handmade Crafts',
-        'Pattern Design',
-        'Artistic Expression'
+        'Database Management',
+        'API Integration'
       ]
     },
     {
       icon: <FiUsers />,
-      title: 'Personal Skills',
-      color: '#C084FC',
+      title: 'IT Leadership',
+      color: 'var(--secondary)',
       skills: [
-        'Communication',
-        'Time Management',
-        'Adaptability',
-        'Self-Motivation',
-        'Learning Agility'
+        'Team Management',
+        'Strategic Planning',
+        'IT Operations',
+        'Conflict Resolution',
+        'Student Advocacy'
       ]
     },
     {
       icon: <FiTrendingUp />,
-      title: 'Life Skills',
-      color: '#DDD6FE',
+      title: 'Professional Skills',
+      color: 'var(--accent)',
       skills: [
-        'Organization',
-        'Patience',
-        'Attention to Detail',
-        'Balance',
-        'Curiosity'
+        'Active Leadership',
+        'Public Speaking',
+        'Critical Thinking',
+        'Project Management',
+        'Community Engagement'
+      ]
+    },
+    {
+      icon: <FiPenTool />,
+      title: 'Creative Interests',
+      color: '#6366F1',
+      skills: [
+        'Crochet Design',
+        'Pattern Innovation',
+        'Artistic Expression',
+        'Creative Problem Solving',
+        'Handmade Crafting'
       ]
     }
   ];

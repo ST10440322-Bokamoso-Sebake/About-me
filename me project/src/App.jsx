@@ -9,6 +9,7 @@ import Interests from './components/Interests';
 import Journey from './components/Journey';
 import Skills from './components/Skills';
 import Contact from './components/Contact';
+import Projects from './components/Projects';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 
@@ -63,6 +64,7 @@ function App() {
         <About />
         <Interests />
         <Journey />
+        <Projects />
         <Skills />
         <Contact />
       </main>

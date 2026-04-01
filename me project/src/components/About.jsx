@@ -54,9 +54,13 @@ const About = () => {
             <div className="about-text-card card">
               <h3 className="about-heading gradient-text">My Story</h3>
               <p className="about-paragraph">
-                I am <strong>Bokamoso Sebake</strong>, a 20-year-old Computer Science student based in Midrand, South Africa. 
-                I'm someone who finds joy in the intersection of technology and creativity, and I believe that the best 
-                innovations come from combining different passions and perspectives.
+                I am <strong>Bokamoso Sebake</strong>, a dedicated Computer Science student based in Midrand, South Africa. 
+                I currently serve as the <strong>Student Head of IT in Computer Science</strong> and am a <strong>Voice member</strong>, 
+                actively involved in leadership within my academic community.
+              </p>
+              <p className="about-paragraph">
+                I'm someone who finds joy in the intersection of technology and leadership, and I believe that the best 
+                innovations come from combining technical expertise with a strong collaborative vision.
               </p>
               <p className="about-paragraph">
                 My journey has been shaped by a love for learning and creating. Whether I'm coding, working on a crochet project, 

@@ -9,8 +9,8 @@ const Contact = () => {
     {
       icon: <FiMail />,
       title: 'Email',
-      value: 'rainbow11272005@gmail.com',
-      link: 'mailto:rainbow11272005@gmail.com'
+      value: 'bokamoso27sebake@gmail.com',
+      link: 'mailto:bokamoso27sebake@gmail.com'
     },
     {
       icon: <FiPhone />,

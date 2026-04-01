@@ -20,6 +20,7 @@ const Header = ({ theme, toggleTheme }) => {
     { name: 'About', href: '#about' },
     { name: 'Interests', href: '#interests' },
     { name: 'Journey', href: '#journey' },
+    { name: 'Projects', href: '#projects' },
     { name: 'Skills', href: '#skills' },
     { name: 'Contact', href: '#contact' }
   ];
