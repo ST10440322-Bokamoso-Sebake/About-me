@@ -1,7 +1,6 @@
 import React from 'react';
 import { FiHeart, FiInstagram, FiMail } from 'react-icons/fi';
 import { FaFacebook, FaTiktok, FaWhatsapp } from 'react-icons/fa';
-import './Footer.css';
 
 const Footer = () => {
   const quickLinks = [
@@ -15,30 +14,31 @@ const Footer = () => {
   ];
 
   const socialLinks = [
-    { icon: <FiInstagram />, link: 'https://www.instagram.com/bokamoso1127?igsh=aHA4dDkzem1tbHhu', label: 'Instagram' },
-    { icon: <FaTiktok />, link: 'https://www.tiktok.com/@rainbow27ghost?_r=1&_t=ZS-92hyWZQZRIO', label: 'TikTok' },
-    { icon: <FaFacebook />, link: 'https://facebook.com/bokasyarnmarket', label: 'Facebook' },
-    { icon: <FaWhatsapp />, link: 'https://wa.me/27793200067', label: 'WhatsApp' }
+    { icon: <FiInstagram size={20} />, link: 'https://www.instagram.com/bokamoso1127?igsh=aHA4dDkzem1tbHhu', label: 'Instagram', hoverClass: 'hover:text-[#E4405F]' },
+    { icon: <FaTiktok size={20} />, link: 'https://www.tiktok.com/@rainbow27ghost?_r=1&_t=ZS-92hyWZQZRIO', label: 'TikTok', hoverClass: 'hover:text-gray-900 dark:hover:text-white' },
+    { icon: <FaFacebook size={20} />, link: 'https://facebook.com/bokasyarnmarket', label: 'Facebook', hoverClass: 'hover:text-[#1877F2]' },
+    { icon: <FaWhatsapp size={20} />, link: 'https://wa.me/27793200067', label: 'WhatsApp', hoverClass: 'hover:text-[#25D366]' }
   ];
 
   return (
-    <footer className="footer">
-      <div className="footer-container">
-        <div className="footer-content">
-          <div className="footer-section footer-brand">
-            <h3 className="footer-logo gradient-text">Bokamoso Sebake</h3>
-            <p className="footer-tagline">
+    <footer className="bg-white dark:bg-black border-t border-gray-100 dark:border-gray-800 pt-16 pb-8">
+      <div className="container mx-auto px-6 md:px-12 max-w-7xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+          
+          <div className="lg:col-span-2">
+            <h3 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-isaacblue to-blue-600 mb-4">Bokamoso Sebake</h3>
+            <p className="text-gray-900 dark:text-white font-medium mb-4">
               Student Head of IT | Computer Science | Voice Member & Leader
             </p>
-            <p className="footer-description">
+            <p className="text-gray-600 dark:text-gray-400 mb-6 max-w-sm leading-relaxed">
               A passionate individual exploring the intersection of technology, creativity, and personal growth.
             </p>
-            <div className="footer-social">
+            <div className="flex gap-4">
               {socialLinks.map((social, index) => (
                 <a
                   key={index}
                   href={social.link}
-                  className="footer-social-link"
+                  className={`w-10 h-10 rounded-full bg-gray-50 dark:bg-darkCard flex items-center justify-center text-gray-500 dark:text-gray-400 transition-colors ${social.hoverClass}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
@@ -49,12 +49,12 @@ const Footer = () => {
             </div>
           </div>
 
-          <div className="footer-section">
-            <h4 className="footer-title">Quick Links</h4>
-            <ul className="footer-links">
+          <div>
+            <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-6">Quick Links</h4>
+            <ul className="space-y-3">
               {quickLinks.map((link, index) => (
                 <li key={index}>
-                  <a href={link.href} className="footer-link">
+                  <a href={link.href} className="text-gray-600 dark:text-gray-400 hover:text-isaacblue dark:hover:text-isaacblue transition-colors">
                     {link.name}
                   </a>
                 </li>
@@ -62,40 +62,36 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div className="footer-section">
-            <h4 className="footer-title">Get In Touch</h4>
-            <ul className="footer-contact">
+          <div>
+            <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-6">Get In Touch</h4>
+            <ul className="space-y-4 mb-6">
               <li>
-                <FiMail className="footer-icon" />
-                <a href="mailto:bokamoso27sebake@gmail.com" className="footer-link">
-                  bokamoso27sebake@gmail.com
+                <a href="mailto:bokamoso27sebake@gmail.com" className="flex items-center gap-3 text-gray-600 dark:text-gray-400 hover:text-isaacblue dark:hover:text-isaacblue transition-colors">
+                  <FiMail size={18} />
+                  <span className="text-sm">bokamoso27sebake@gmail.com</span>
                 </a>
               </li>
               <li>
-                <FaWhatsapp className="footer-icon" />
-                <a href="tel:+27793200067" className="footer-link">
-                  079 320 0067
+                <a href="tel:+27793200067" className="flex items-center gap-3 text-gray-600 dark:text-gray-400 hover:text-isaacblue dark:hover:text-isaacblue transition-colors">
+                  <FaWhatsapp size={18} />
+                  <span className="text-sm">079 320 0067</span>
                 </a>
               </li>
             </ul>
-            <div className="footer-cta">
-              <p className="footer-cta-text">Want to connect?</p>
-              <a href="#contact" className="footer-cta-button">
-                Let's Chat
-              </a>
-            </div>
+            <a href="#contact" className="inline-block px-6 py-2 bg-isaacblue hover:bg-blue-600 text-white rounded-lg font-medium transition-colors shadow-sm">
+              Let's Chat
+            </a>
           </div>
+
         </div>
 
-        <div className="footer-bottom">
-          <div className="footer-bottom-content">
-            <p className="footer-copyright">
-              © {new Date().getFullYear()} Bokamoso Sebake. All rights reserved.
-            </p>
-            <p className="footer-made-with">
-              Made with <FiHeart className="heart-icon" /> and passion
-            </p>
-          </div>
+        <div className="border-t border-gray-100 dark:border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-gray-500 dark:text-gray-400 text-sm text-center md:text-left">
+            © {new Date().getFullYear()} Bokamoso Sebake. All rights reserved.
+          </p>
+          <p className="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-sm">
+            Made with <FiHeart className="text-red-500 animate-pulse" /> and passion
+          </p>
         </div>
       </div>
     </footer>
@@ -103,4 +99,3 @@ const Footer = () => {
 };
 
 export default Footer;
-

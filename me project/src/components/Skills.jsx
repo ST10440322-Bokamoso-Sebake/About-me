@@ -1,14 +1,13 @@
 import React from 'react';
 import { FiCode, FiUsers, FiPenTool, FiTrendingUp } from 'react-icons/fi';
 import { motion } from 'framer-motion';
-import './Skills.css';
 
 const Skills = () => {
   const skillCategories = [
     {
-      icon: <FiCode />,
+      icon: <FiCode size={24} />,
       title: 'Technical Mastery',
-      color: 'var(--primary)',
+      colorClass: 'text-isaacblue bg-blue-50 dark:bg-blue-900/30',
       skills: [
         'Advanced Programming',
         'Data Structures & Algorithms',
@@ -18,9 +17,9 @@ const Skills = () => {
       ]
     },
     {
-      icon: <FiUsers />,
+      icon: <FiUsers size={24} />,
       title: 'IT Leadership',
-      color: 'var(--secondary)',
+      colorClass: 'text-purple-600 bg-purple-50 dark:bg-purple-900/30',
       skills: [
         'Team Management',
         'Strategic Planning',
@@ -30,9 +29,9 @@ const Skills = () => {
       ]
     },
     {
-      icon: <FiTrendingUp />,
+      icon: <FiTrendingUp size={24} />,
       title: 'Professional Skills',
-      color: 'var(--accent)',
+      colorClass: 'text-green-600 bg-green-50 dark:bg-green-900/30',
       skills: [
         'Active Leadership',
         'Public Speaking',
@@ -42,9 +41,9 @@ const Skills = () => {
       ]
     },
     {
-      icon: <FiPenTool />,
+      icon: <FiPenTool size={24} />,
       title: 'Creative Interests',
-      color: '#6366F1',
+      colorClass: 'text-orange-500 bg-orange-50 dark:bg-orange-900/30',
       skills: [
         'Crochet Design',
         'Pattern Innovation',
@@ -56,52 +55,53 @@ const Skills = () => {
   ];
 
   return (
-    <section id="skills" className="skills section">
-      <div className="container">
+    <section id="skills" className="py-20 bg-white dark:bg-black">
+      <div className="container mx-auto px-6 md:px-12 max-w-7xl">
         <motion.div
-          className="section-header scroll-reveal"
+          className="text-center md:text-left mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="section-title">Skills & Abilities</h2>
-          <p className="section-subtitle">
+          <div className="flex items-center gap-4 mb-4 justify-center md:justify-start">
+            <span className="h-[2px] w-12 bg-isaacblue hidden md:block"></span>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white tracking-tight">Skills & Abilities</h2>
+          </div>
+          <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl">
             A mix of technical knowledge and personal strengths
           </p>
         </motion.div>
 
-        <div className="skills-grid">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {skillCategories.map((category, categoryIndex) => (
             <motion.div
               key={categoryIndex}
-              className="skill-category card scroll-reveal"
+              className="bg-gray-50 dark:bg-darkCard rounded-2xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow group"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: categoryIndex * 0.1 }}
             >
-              <div className="category-header">
-                <div 
-                  className="category-icon"
-                  style={{ background: `linear-gradient(135deg, ${category.color}, ${category.color}dd)` }}
-                >
+              <div className="flex items-center gap-4 mb-6">
+                <div className={`w-12 h-12 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 ${category.colorClass}`}>
                   {category.icon}
                 </div>
-                <h3 className="category-title">{category.title}</h3>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white">{category.title}</h3>
               </div>
 
-              <ul className="skills-list">
+              <ul className="space-y-3">
                 {category.skills.map((skill, skillIndex) => (
                   <motion.li
                     key={skillIndex}
-                    className="skill-item"
+                    className="flex items-center gap-3 text-gray-600 dark:text-gray-400 text-sm"
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: skillIndex * 0.1 }}
                   >
-                    <span className="skill-name">{skill}</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-isaacblue/50"></span>
+                    {skill}
                   </motion.li>
                 ))}
               </ul>
@@ -114,4 +114,3 @@ const Skills = () => {
 };
 
 export default Skills;
-

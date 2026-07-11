@@ -1,45 +1,44 @@
 import React from 'react';
 import { FiCode, FiHeart, FiCamera, FiMusic, FiBookOpen, FiCoffee } from 'react-icons/fi';
 import { motion } from 'framer-motion';
-import './Interests.css';
 
 const Interests = () => {
   const interests = [
     {
-      icon: <FiCode />,
+      icon: <FiCode size={24} />,
       title: 'Programming',
       description: 'I love exploring new programming languages and building projects that solve real problems.',
-      color: '#8B5CF6'
+      colorClass: 'text-blue-500 bg-blue-50 dark:bg-blue-900/30'
     },
     {
-      icon: <FiHeart />,
+      icon: <FiHeart size={24} />,
       title: 'Crochet',
       description: 'A creative hobby that allows me to make beautiful handmade items and express my artistic side.',
-      color: '#A78BFA'
+      colorClass: 'text-pink-500 bg-pink-50 dark:bg-pink-900/30'
     },
     {
-      icon: <FiCamera />,
+      icon: <FiCamera size={24} />,
       title: 'Photography',
       description: 'Capturing moments and finding beauty in everyday life through the lens of a camera.',
-      color: '#C084FC'
+      colorClass: 'text-purple-500 bg-purple-50 dark:bg-purple-900/30'
     },
     {
-      icon: <FiMusic />,
+      icon: <FiMusic size={24} />,
       title: 'Music',
       description: 'Music is a big part of my life - I enjoy discovering new artists and genres that inspire me.',
-      color: '#DDD6FE'
+      colorClass: 'text-indigo-500 bg-indigo-50 dark:bg-indigo-900/30'
     },
     {
-      icon: <FiBookOpen />,
+      icon: <FiBookOpen size={24} />,
       title: 'Reading',
       description: 'I love reading books about technology, personal development, and creative pursuits.',
-      color: '#8B5CF6'
+      colorClass: 'text-green-500 bg-green-50 dark:bg-green-900/30'
     },
     {
-      icon: <FiCoffee />,
+      icon: <FiCoffee size={24} />,
       title: 'Coffee & Cafés',
       description: 'Enjoying a good cup of coffee while working or studying is one of my favorite simple pleasures.',
-      color: '#A78BFA'
+      colorClass: 'text-orange-500 bg-orange-50 dark:bg-orange-900/30'
     }
   ];
 
@@ -51,64 +50,63 @@ const Interests = () => {
   ];
 
   return (
-    <section id="interests" className="interests section">
-      <div className="container">
+    <section id="interests" className="py-20 bg-white dark:bg-black">
+      <div className="container mx-auto px-6 md:px-12 max-w-7xl">
         <motion.div
-          className="section-header scroll-reveal"
+          className="text-center md:text-left mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="section-title">Interests & Hobbies</h2>
-          <p className="section-subtitle">
-            The things that make me who I am
+          <div className="flex items-center gap-4 mb-4 justify-center md:justify-start">
+            <span className="h-[2px] w-12 bg-isaacblue hidden md:block"></span>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white tracking-tight">Interests & Hobbies</h2>
+          </div>
+          <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl">
+            The things that make me who I am outside of the code
           </p>
         </motion.div>
 
-        <div className="interests-grid">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {interests.map((interest, index) => (
             <motion.div
               key={index}
-              className="interest-card card scroll-reveal"
-              initial={{ opacity: 0, scale: 0.9 }}
+              className="bg-gray-50 dark:bg-darkCard rounded-2xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow group"
+              initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <div 
-                className="interest-icon"
-                style={{ background: `linear-gradient(135deg, ${interest.color}, ${interest.color}dd)` }}
-              >
+              <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 ${interest.colorClass}`}>
                 {interest.icon}
               </div>
-              <h3 className="interest-title">{interest.title}</h3>
-              <p className="interest-description">{interest.description}</p>
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">{interest.title}</h3>
+              <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{interest.description}</p>
             </motion.div>
           ))}
         </div>
 
         <motion.div
-          className="personal-facts scroll-reveal"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          <div className="facts-card card">
-            <h3 className="facts-title gradient-text">A Few Things About Me</h3>
-            <ul className="facts-list">
+          <div className="bg-blue-50 dark:bg-darkCard rounded-2xl p-8 border border-blue-100 dark:border-gray-800 shadow-sm max-w-4xl mx-auto">
+            <h3 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-isaacblue to-blue-600 mb-6 text-center">A Few Things About Me</h3>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {personalFacts.map((fact, index) => (
                 <motion.li
                   key={index}
-                  className="fact-item"
+                  className="flex items-center gap-3 bg-white dark:bg-black p-4 rounded-xl border border-gray-100 dark:border-gray-800"
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                 >
-                  <span className="fact-icon">✨</span>
-                  <span>{fact}</span>
+                  <span className="text-xl">✨</span>
+                  <span className="text-gray-700 dark:text-gray-300 text-sm font-medium">{fact}</span>
                 </motion.li>
               ))}
             </ul>
@@ -120,4 +118,3 @@ const Interests = () => {
 };
 
 export default Interests;
-

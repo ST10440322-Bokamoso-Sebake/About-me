@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { FiMenu, FiX, FiSun, FiMoon } from 'react-icons/fi';
-import './Header.css';
 
 const Header = ({ theme, toggleTheme }) => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -43,18 +42,29 @@ const Header = ({ theme, toggleTheme }) => {
 
   return (
     <>
-      <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
-        <div className="header-container">
-          <div className="logo">
-            <span className="logo-text gradient-text">Bokamoso Sebake</span>
+      <header className={`fixed top-0 w-full z-40 transition-all duration-300 ${
+        isScrolled 
+          ? 'bg-white/80 dark:bg-black/80 backdrop-blur-md shadow-sm dark:shadow-none border-b border-gray-200 dark:border-gray-800 py-3' 
+          : 'bg-transparent py-5'
+      }`}>
+        <div className="container mx-auto px-6 md:px-12 flex justify-between items-center max-w-7xl">
+          <div className="flex items-center">
+            <a href="#home" onClick={(e) => handleNavClick(e, '#home')} className="text-xl md:text-2xl font-bold tracking-tighter flex items-center gap-2">
+              <span className="bg-isaacblue text-white w-8 h-8 md:w-10 md:h-10 rounded-lg flex items-center justify-center font-bold">
+                BS
+              </span>
+              <span className="hidden sm:block text-gray-900 dark:text-white">
+                Bokamoso Sebake
+              </span>
+            </a>
           </div>
 
-          <nav className="nav">
+          <nav className="hidden md:flex items-center space-x-1 lg:space-x-4">
             {navItems.map((item, index) => (
               <a
                 key={index}
                 href={item.href}
-                className="nav-link"
+                className="text-sm font-medium text-gray-600 hover:text-isaacblue dark:text-gray-300 dark:hover:text-isaacblue transition-colors px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800/50"
                 onClick={(e) => handleNavClick(e, item.href)}
               >
                 {item.name}
@@ -62,9 +72,9 @@ const Header = ({ theme, toggleTheme }) => {
             ))}
           </nav>
 
-          <div className="header-actions">
+          <div className="flex items-center space-x-2 md:space-x-4">
             <button
-              className="theme-toggle"
+              className="p-2 rounded-full text-gray-600 hover:text-isaacblue hover:bg-gray-100 dark:text-gray-300 dark:hover:text-isaacblue dark:hover:bg-gray-800 transition-colors"
               onClick={toggleTheme}
               aria-label="Toggle theme"
             >
@@ -72,7 +82,7 @@ const Header = ({ theme, toggleTheme }) => {
             </button>
 
             <button
-              className="mobile-menu-toggle"
+              className="md:hidden p-2 rounded-full text-gray-600 hover:text-isaacblue hover:bg-gray-100 dark:text-gray-300 dark:hover:text-isaacblue dark:hover:bg-gray-800 transition-colors"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -82,37 +92,32 @@ const Header = ({ theme, toggleTheme }) => {
         </div>
       </header>
 
+      {/* Mobile Sidebar */}
       {isMobileMenuOpen && (
         <>
           <div
-            className="sidebar-overlay"
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 md:hidden"
             onClick={() => setIsMobileMenuOpen(false)}
             aria-label="Close menu"
           ></div>
-          <div className="sidebar">
-            <div className="sidebar-header">
+          <div className="fixed top-0 right-0 h-full w-64 bg-white dark:bg-black shadow-2xl z-50 md:hidden transform transition-transform border-l border-gray-200 dark:border-gray-800">
+            <div className="flex justify-between items-center p-6 border-b border-gray-200 dark:border-gray-800">
+              <span className="font-bold text-gray-900 dark:text-white">Menu</span>
               <button
-                className="sidebar-close"
+                className="p-2 text-gray-600 hover:text-isaacblue dark:text-gray-300 dark:hover:text-isaacblue transition-colors"
                 onClick={() => setIsMobileMenuOpen(false)}
                 aria-label="Close menu"
               >
                 <FiX size={24} />
               </button>
-              <button
-                className="theme-toggle sidebar-theme-toggle"
-                onClick={toggleTheme}
-                aria-label="Toggle theme"
-              >
-                {theme === 'light' ? <FiMoon size={20} /> : <FiSun size={20} />}
-              </button>
             </div>
 
-            <nav className="sidebar-nav">
+            <nav className="flex flex-col p-4 space-y-2">
               {navItems.map((item, index) => (
                 <a
                   key={index}
                   href={item.href}
-                  className="sidebar-nav-link"
+                  className="text-base font-medium text-gray-600 hover:text-isaacblue dark:text-gray-300 dark:hover:text-isaacblue transition-colors px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
                   onClick={(e) => handleNavClick(e, item.href)}
                 >
                   {item.name}
@@ -127,4 +132,3 @@ const Header = ({ theme, toggleTheme }) => {
 };
 
 export default Header;
-

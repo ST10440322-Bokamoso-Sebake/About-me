@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { FiArrowUp } from 'react-icons/fi';
 import { motion, AnimatePresence } from 'framer-motion';
-import './ScrollToTop.css';
 
 const ScrollToTop = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -16,10 +15,7 @@ const ScrollToTop = () => {
     };
 
     window.addEventListener('scroll', toggleVisibility);
-
-    return () => {
-      window.removeEventListener('scroll', toggleVisibility);
-    };
+    return () => window.removeEventListener('scroll', toggleVisibility);
   }, []);
 
   const scrollToTop = () => {
@@ -33,16 +29,16 @@ const ScrollToTop = () => {
     <AnimatePresence>
       {isVisible && (
         <motion.button
-          className="scroll-to-top"
+          className="fixed bottom-8 right-8 z-50 p-3 bg-isaacblue text-white rounded-full shadow-lg shadow-isaacblue/30 hover:bg-blue-600 hover:shadow-xl transition-all focus:outline-none focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800"
           onClick={scrollToTop}
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.5 }}
+          initial={{ opacity: 0, scale: 0.5, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.5, y: 20 }}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           aria-label="Scroll to top"
         >
-          <FiArrowUp className="scroll-icon" />
+          <FiArrowUp size={24} />
         </motion.button>
       )}
     </AnimatePresence>
@@ -50,4 +46,3 @@ const ScrollToTop = () => {
 };
 
 export default ScrollToTop;
-
