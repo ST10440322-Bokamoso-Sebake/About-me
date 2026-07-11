@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FiGithub, FiExternalLink, FiCode, FiZap, FiBox, FiActivity } from 'react-icons/fi';
+import { FiGithub, FiExternalLink, FiCode, FiZap, FiBox, FiActivity, FiShoppingBag, FiMonitor } from 'react-icons/fi';
 import './Projects.css';
 
 const Projects = () => {
@@ -37,6 +37,31 @@ const Projects = () => {
       tech: ['AI/ML', 'Hackathon', 'Fitness Tech', 'Data Tracking'],
       github: 'https://github.com/ST10440322-Bokamoso-Sebake/fittrackerAI.git',
       icon: <FiActivity />
+    },
+    {
+      title: 'BokaMarket',
+      subtitle: 'Premium E-Commerce Platform',
+      description: 'A premium artisanal e-commerce platform for handcrafted items. Built with an ASP.NET Core Backend and Blazor WebAssembly Frontends, featuring JWT auth and Stripe checkout.',
+      tech: ['ASP.NET Core', 'Blazor', 'Entity Framework', 'C#'],
+      github: 'https://github.com/ST10440322-Bokamoso-Sebake/boka.git',
+      link: 'https://bym-xi.vercel.app',
+      icon: <FiShoppingBag />
+    },
+    {
+      title: "Boka's Yarn Market",
+      subtitle: 'Full-Stack Studio Platform',
+      description: 'A full-stack website for a crochet yarn market and photography business. Features a boutique, custom order wizard, and protected admin dashboard.',
+      tech: ['Next.js', 'Clerk', 'Supabase', 'React'],
+      github: 'https://github.com/BYM1127/BYN-main.git',
+      icon: <FiShoppingBag />
+    },
+    {
+      title: 'BMZtrial1',
+      subtitle: 'Business Website',
+      description: 'A dedicated website built for a friend\'s business to establish an online presence.',
+      tech: ['Web Development', 'Business'],
+      github: 'https://github.com/BYM1127/BMZtrial1.git',
+      icon: <FiMonitor />
     }
   ];
 
