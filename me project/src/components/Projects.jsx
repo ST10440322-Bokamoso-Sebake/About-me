@@ -108,38 +108,24 @@ const Projects = () => {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              {/* Project Image Banner / Placeholder */}
-              <div className="h-48 w-full bg-pink-50 dark:bg-gray-800 relative overflow-hidden flex items-center justify-center">
-                {project.image ? (
-                  <img 
-                    src={project.image} 
-                    alt={project.title} 
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
-                  />
-                ) : (
-                  <div className="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 opacity-70 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-110 transform">
-                    {project.icon}
-                    <span className="text-xs font-medium mt-2 flex items-center gap-1"><FiImage /> No Screenshot Yet</span>
-                  </div>
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              </div>
-
               <div className="p-6 flex-1 flex flex-col">
-                <div className="flex justify-between items-start mb-3">
-                  <span className="text-xs font-semibold tracking-wider text-isaacblue uppercase">{project.subtitle}</span>
+                <div className="flex justify-between items-start mb-6">
+                  <div className="p-3 bg-pink-50 dark:bg-darkCard rounded-xl group-hover:scale-110 transition-transform duration-300">
+                    {project.icon}
+                  </div>
                   <div className="flex gap-2">
-                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-isaacblue transition-colors p-1 bg-gray-50 dark:bg-gray-800 rounded-md" aria-label="Github Repository">
-                      <FiGithub size={16} />
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-isaacblue transition-colors p-2 bg-gray-50 dark:bg-gray-800 rounded-lg" aria-label="Github Repository">
+                      <FiGithub size={20} />
                     </a>
                     {project.link && (
-                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-isaacblue transition-colors p-1 bg-gray-50 dark:bg-gray-800 rounded-md" aria-label="Live Demo">
-                        <FiExternalLink size={16} />
+                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-isaacblue transition-colors p-2 bg-gray-50 dark:bg-gray-800 rounded-lg" aria-label="Live Demo">
+                        <FiExternalLink size={20} />
                       </a>
                     )}
                   </div>
                 </div>
                 
+                <span className="text-xs font-semibold tracking-wider text-isaacblue uppercase mb-2 block">{project.subtitle}</span>
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-isaacblue transition-colors">{project.title}</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm mb-6 leading-relaxed line-clamp-3">
                   {project.description}
