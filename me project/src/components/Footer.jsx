@@ -13,6 +13,21 @@ const Footer = () => {
     { name: 'Contact', href: '#contact' }
   ];
 
+  const handleNavClick = (e, href) => {
+    e.preventDefault();
+    const element = document.querySelector(href);
+    if (element) {
+      const offset = 80;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
+  };
+
   const socialLinks = [
     { icon: <FiInstagram size={20} />, link: 'https://www.instagram.com/bokamoso1127?igsh=aHA4dDkzem1tbHhu', label: 'Instagram', hoverClass: 'hover:text-[#E4405F]' },
     { icon: <FaTiktok size={20} />, link: 'https://www.tiktok.com/@rainbow27ghost?_r=1&_t=ZS-92hyWZQZRIO', label: 'TikTok', hoverClass: 'hover:text-gray-900 dark:hover:text-white' },
@@ -53,7 +68,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {quickLinks.map((link, index) => (
                 <li key={index}>
-                  <a href={link.href} className="text-gray-600 dark:text-gray-400 hover:text-isaacblue dark:hover:text-isaacblue transition-colors">
+                  <a href={link.href} onClick={(e) => handleNavClick(e, link.href)} className="text-gray-600 dark:text-gray-400 hover:text-isaacblue dark:hover:text-isaacblue transition-colors">
                     {link.name}
                   </a>
                 </li>
@@ -77,7 +92,7 @@ const Footer = () => {
                 </a>
               </li>
             </ul>
-            <a href="#contact" className="inline-block px-6 py-2 bg-isaacblue hover:bg-deepRose text-white rounded-lg font-medium transition-colors shadow-sm">
+            <a href="#contact" onClick={(e) => handleNavClick(e, '#contact')} className="inline-block px-6 py-2 bg-isaacblue hover:bg-deepRose text-white rounded-lg font-medium transition-colors shadow-sm">
               Let's Chat
             </a>
           </div>
