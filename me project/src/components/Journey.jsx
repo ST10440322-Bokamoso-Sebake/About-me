@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FiBook, FiCode, FiHeart, FiTarget, FiZap, FiAward, FiBriefcase, FiUsers, FiStar, FiTrendingUp, FiCpu, FiMusic } from 'react-icons/fi';
+import { FiBook, FiCode, FiHeart, FiZap, FiAward, FiBriefcase, FiUsers, FiStar, FiTrendingUp, FiCpu, FiMusic } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 
 const Journey = () => {
