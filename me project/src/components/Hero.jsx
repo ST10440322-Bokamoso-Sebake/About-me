@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FiMail, FiArrowDown, FiGithub, FiLinkedin, FiDownload, FiChevronDown, FiExternalLink, FiBriefcase } from 'react-icons/fi';
+import { FiArrowDown, FiGithub, FiLinkedin, FiDownload, FiChevronDown, FiExternalLink, FiBriefcase } from 'react-icons/fi';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import profilePhotoImage from '../assets/images/hero-image2.jpg';
