@@ -183,7 +183,12 @@ const ProfileSection = () => (
         BS
       </div>
       <div>
-        <h3 className="text-2xl font-bold text-white font-serif">{resumeData.profile.name}</h3>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+          <h3 className="text-2xl font-bold text-white font-serif">{resumeData.profile.name}</h3>
+          <span className="inline-block px-3 py-1 bg-green-500/20 text-green-400 border border-green-500/30 rounded-full text-xs font-bold tracking-wide">
+            AVAILABLE FOR HIRE
+          </span>
+        </div>
         <p className="text-purple-300 font-medium mt-1">{resumeData.profile.title}</p>
         <p className="text-gray-400 text-sm mt-2 italic leading-relaxed max-w-md">{resumeData.profile.tagline}</p>
       </div>

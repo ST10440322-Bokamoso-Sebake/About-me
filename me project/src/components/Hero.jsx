@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FiMail, FiArrowDown, FiGithub, FiLinkedin, FiDownload, FiChevronDown, FiExternalLink } from 'react-icons/fi';
+import { FiMail, FiArrowDown, FiGithub, FiLinkedin, FiDownload, FiChevronDown, FiExternalLink, FiBriefcase } from 'react-icons/fi';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import profilePhotoImage from '../assets/images/hero-image2.jpg';
@@ -32,13 +32,13 @@ const Hero = () => {
             transition={{ duration: 0.8 }}
           >
             <motion.div
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 dark:bg-gray-800/50 text-isaacblue dark:text-blue-400 font-medium text-sm mb-6 border border-blue-100 dark:border-gray-700"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 font-bold text-sm mb-6 border border-purple-200 dark:border-purple-800/50"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.2, duration: 0.5 }}
             >
-              <span className="w-2 h-2 rounded-full bg-isaacblue animate-pulse"></span>
-              Welcome to my personal space
+              <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
+              Actively seeking long-term opportunities
             </motion.div>
 
             <motion.h1
@@ -80,7 +80,7 @@ const Hero = () => {
                 onClick={scrollToContact} 
                 className="flex items-center gap-2 px-6 py-3 bg-isaacblue hover:bg-deepRose text-white rounded-lg font-medium transition-all shadow-lg shadow-isaacblue/30 hover:shadow-isaacblue/50 transform hover:-translate-y-1"
               >
-                <FiMail /> Get In Touch
+                <FiBriefcase /> Hire Me
               </button>
 
               {/* Interactive Resume Button */}

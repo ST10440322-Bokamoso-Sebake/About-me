@@ -62,9 +62,9 @@ const Contact = () => {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white tracking-tight mb-4">Get In Touch</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white tracking-tight mb-4">Let's Work Together</h2>
           <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
-            I'd love to hear from you! Whether you want to chat, collaborate, or just say hello.
+            I am actively seeking long-term employment opportunities. Whether you have a role in mind, want to collaborate, or just want to chat, I'd love to hear from you!
           </p>
         </motion.div>
 
