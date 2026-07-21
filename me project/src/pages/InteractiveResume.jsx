@@ -17,7 +17,6 @@ const resumeData = {
     tagline: 'Building digital worlds one line at a time — with creativity, curiosity, and a whole lot of heart.',
     email: 'bokamoso27sebake@gmail.com',
     phone: '079 320 0067',
-    location: 'Remote / Available Worldwide',
     github: 'https://github.com/ST10440322-Bokamoso-Sebake',
     instagram: 'https://www.instagram.com/bokamoso1127?igsh=aHA4dDkzem1tbHhu',
     tiktok: 'https://www.tiktok.com/@rainbow27ghost',
@@ -26,7 +25,7 @@ const resumeData = {
   education: [
     {
       degree: 'Bachelor of Computer Science',
-      institution: 'Emeris University Midrand',
+      institution: 'Emeris University',
       period: '2023 – Present',
       status: 'In Progress',
       highlights: [
@@ -40,7 +39,7 @@ const resumeData = {
   experience: [
     {
       title: 'Student Head of IT',
-      org: 'Emeris University Midrand',
+      org: 'Emeris University',
       period: '2024 – Present',
       type: 'Leadership',
       color: '#E91E8C',
@@ -197,7 +196,6 @@ const ProfileSection = () => (
       {[
         { icon: FiMail, label: resumeData.profile.email, href: `mailto:${resumeData.profile.email}` },
         { icon: FiPhone, label: resumeData.profile.phone, href: `tel:+27793200067` },
-        { icon: FiMapPin, label: resumeData.profile.location, href: '#' },
         { icon: FiGithub, label: 'GitHub Portfolio', href: resumeData.profile.github },
         { icon: FiInstagram, label: '@bokamoso1127', href: resumeData.profile.instagram },
         { icon: FaTiktok, label: '@rainbow27ghost', href: resumeData.profile.tiktok },

@@ -29,7 +29,7 @@ const Journey = () => {
     {
       year: '2023',
       title: 'Academic Journey Begins',
-      description: 'Enrolled in Computer Science at Emeris University Midrand. Hit the ground running — from data structures to first game builds, every lecture fueled the fire.',
+      description: 'Enrolled in Computer Science at Emeris University. Hit the ground running — from data structures to first game builds, every lecture fueled the fire.',
       icon: <FiBook size={22} />,
       gradient: 'from-purple-400 to-fuchsia-500',
       glow: 'shadow-purple-500/40',
@@ -70,7 +70,7 @@ const Journey = () => {
 
   const organizations = [
     {
-      name: 'Emeris University Midrand',
+      name: 'Emeris University',
       role: 'Student Head of IT & Computer Science Student',
       icon: <FiCpu size={20} />,
       color: 'from-purple-500/20 to-purple-600/10 border-purple-500/30',

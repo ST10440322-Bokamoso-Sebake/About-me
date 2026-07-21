@@ -12,7 +12,7 @@ const About = () => {
     {
       icon: <FiBook size={24} />,
       title: 'My Studies',
-      description: 'Currently pursuing Computer Science at Emeris University Midrand, where I\'m exploring programming, problem-solving, and the endless possibilities of technology.'
+      description: 'Currently pursuing Computer Science at Emeris University, where I\'m exploring programming, problem-solving, and the endless possibilities of technology.'
     },
     {
       icon: <FiHeart size={24} />,

@@ -18,13 +18,6 @@ const Contact = () => {
       value: '079 320 0067',
       link: 'tel:+27793200067',
       colorClass: 'text-fuchsia-500 bg-fuchsia-50 dark:bg-fuchsia-900/30'
-    },
-    {
-      icon: <FiMapPin size={24} />,
-      title: 'Location',
-      value: 'Available Worldwide',
-      link: '#',
-      colorClass: 'text-purple-500 bg-purple-50 dark:bg-purple-900/30'
     }
   ];
 

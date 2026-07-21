@@ -15,11 +15,13 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden bg-white dark:bg-black">
+    <section id="home" className="relative min-h-screen flex items-center justify-center pt-28 pb-16 bg-white dark:bg-black">
       {/* Background Gradients */}
-      <div className="absolute top-0 -left-4 w-72 h-72 bg-isaacblue rounded-full mix-blend-multiply filter blur-3xl opacity-20 dark:opacity-30 animate-blob"></div>
-      <div className="absolute top-0 -right-4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 dark:opacity-30 animate-blob animation-delay-2000"></div>
-      <div className="absolute -bottom-8 left-20 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 dark:opacity-30 animate-blob animation-delay-4000"></div>
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-0 -left-4 w-72 h-72 bg-isaacblue rounded-full mix-blend-multiply filter blur-3xl opacity-20 dark:opacity-30 animate-blob"></div>
+        <div className="absolute top-0 -right-4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 dark:opacity-30 animate-blob animation-delay-2000"></div>
+        <div className="absolute -bottom-8 left-20 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 dark:opacity-30 animate-blob animation-delay-4000"></div>
+      </div>
 
       <div className="container mx-auto px-6 md:px-12 relative z-10 max-w-7xl">
         <div className="flex flex-col-reverse md:flex-row items-center gap-12 md:gap-8">
@@ -71,14 +73,14 @@ const Hero = () => {
             </motion.p>
 
             <motion.div
-              className="flex flex-wrap items-center justify-center md:justify-start gap-4"
+              className="flex flex-col sm:flex-row flex-wrap items-center justify-center md:justify-start gap-4 w-full"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.8 }}
             >
               <button 
                 onClick={scrollToContact} 
-                className="flex items-center gap-2 px-6 py-3 bg-isaacblue hover:bg-deepRose text-white rounded-lg font-medium transition-all shadow-lg shadow-isaacblue/30 hover:shadow-isaacblue/50 transform hover:-translate-y-1"
+                className="flex items-center justify-center gap-2 px-6 py-3 bg-isaacblue hover:bg-deepRose text-white rounded-lg font-medium transition-all shadow-lg shadow-isaacblue/30 hover:shadow-isaacblue/50 transform hover:-translate-y-1 w-full sm:w-auto"
               >
                 <FiBriefcase /> Hire Me
               </button>
@@ -86,17 +88,17 @@ const Hero = () => {
               {/* Interactive Resume Button */}
               <Link
                 to="/resume"
-                className="flex items-center gap-2 px-6 py-3 border-2 border-isaacblue text-isaacblue hover:bg-isaacblue hover:text-white rounded-lg font-medium transition-all transform hover:-translate-y-1"
+                className="flex items-center justify-center gap-2 px-6 py-3 border-2 border-isaacblue text-isaacblue hover:bg-isaacblue hover:text-white rounded-lg font-medium transition-all transform hover:-translate-y-1 w-full sm:w-auto"
               >
                 <FiExternalLink size={16} /> View Resume
               </Link>
 
               {/* CV Download Dropdown */}
-              <div className="relative">
+              <div className="relative w-full sm:w-auto flex justify-center">
                 <button
                   onClick={() => setCvDropdownOpen(!cvDropdownOpen)}
                   onBlur={() => setTimeout(() => setCvDropdownOpen(false), 150)}
-                  className="flex items-center gap-2 px-4 py-3 text-gray-500 dark:text-gray-400 hover:text-isaacblue dark:hover:text-isaacblue rounded-lg font-medium transition-all"
+                  className="flex items-center justify-center gap-2 px-4 py-3 text-gray-500 dark:text-gray-400 hover:text-isaacblue dark:hover:text-isaacblue rounded-lg font-medium transition-all w-full sm:w-auto"
                 >
                   <FiDownload size={18} /> <FiChevronDown className={`transition-transform ${cvDropdownOpen ? 'rotate-180' : ''}`} />
                 </button>
@@ -149,7 +151,7 @@ const Hero = () => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.4, duration: 0.8 }}
           >
-            <div className="relative w-72 h-72 md:w-96 md:h-96 mx-auto">
+            <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-96 md:h-96 mx-auto">
               {/* Decorative rings */}
               <div className="absolute inset-0 border-2 border-isaacblue/20 rounded-full animate-[spin_10s_linear_infinite]"></div>
               <div className="absolute inset-4 border-2 border-dashed border-isaacblue/40 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
