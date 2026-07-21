@@ -114,7 +114,7 @@ const Journey = () => {
   ];
 
   return (
-    <section id="journey" className="py-24 bg-white dark:bg-black overflow-hidden relative">
+    <section id="journey" className="py-24 bg-white dark:bg-black overflow-hidden relative scroll-mt-20">
       {/* Decorative background elements */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-5 dark:opacity-10 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-5 dark:opacity-10 pointer-events-none" />

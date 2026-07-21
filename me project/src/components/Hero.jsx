@@ -15,7 +15,7 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-white dark:bg-black">
+    <section id="home" className="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden bg-white dark:bg-black">
       {/* Background Gradients */}
       <div className="absolute top-0 -left-4 w-72 h-72 bg-isaacblue rounded-full mix-blend-multiply filter blur-3xl opacity-20 dark:opacity-30 animate-blob"></div>
       <div className="absolute top-0 -right-4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 dark:opacity-30 animate-blob animation-delay-2000"></div>
@@ -107,7 +107,7 @@ const Hero = () => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute top-full mt-2 left-0 w-52 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl shadow-xl overflow-hidden z-50"
+                      className="absolute top-full sm:bottom-full sm:top-auto sm:mb-2 mt-2 left-0 w-52 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl shadow-xl overflow-hidden z-[100]"
                     >
                       <a
                         href="/Bokamoso_Sebake_General_Resume.pdf"
@@ -193,7 +193,7 @@ const Hero = () => {
       </div>
 
       <motion.button
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-gray-400 hover:text-isaacblue transition-colors"
+        className="hidden md:block absolute bottom-6 left-1/2 transform -translate-x-1/2 text-gray-400 hover:text-isaacblue transition-colors"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1, duration: 0.8 }}

@@ -53,7 +53,7 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="py-20 bg-gray-50 dark:bg-dark">
+    <section id="contact" className="py-20 bg-gray-50 dark:bg-dark scroll-mt-20">
       <div className="container mx-auto px-6 md:px-12 max-w-5xl">
         <motion.div
           className="text-center mb-16"

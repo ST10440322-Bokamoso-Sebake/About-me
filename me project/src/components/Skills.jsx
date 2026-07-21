@@ -55,7 +55,7 @@ const Skills = () => {
   ];
 
   return (
-    <section id="skills" className="py-20 bg-white dark:bg-black">
+    <section id="skills" className="py-20 bg-white dark:bg-black scroll-mt-20">
       <div className="container mx-auto px-6 md:px-12 max-w-7xl">
         <motion.div
           className="text-center md:text-left mb-16"
