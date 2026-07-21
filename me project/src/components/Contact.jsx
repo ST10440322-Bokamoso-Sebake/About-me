@@ -1,5 +1,5 @@
 import React from 'react';
-import { FiMail, FiPhone, FiMapPin, FiInstagram } from 'react-icons/fi';
+import { FiMail, FiPhone, FiInstagram } from 'react-icons/fi';
 import { FaTiktok, FaWhatsapp } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 

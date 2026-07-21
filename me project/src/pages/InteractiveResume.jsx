@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FiArrowLeft, FiDownload, FiX, FiUser, FiBook, FiBriefcase,
-  FiStar, FiCode, FiMail, FiPhone, FiMapPin, FiGithub, FiInstagram
+  FiStar, FiCode, FiMail, FiPhone, FiGithub, FiInstagram
 } from 'react-icons/fi';
 import { FaTiktok } from 'react-icons/fa';
 
