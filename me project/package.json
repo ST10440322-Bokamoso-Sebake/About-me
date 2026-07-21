@@ -2,7 +2,7 @@
   "name": "bokamoso-personal-portfolio",
   "version": "1.0.0",
   "description": "Personal portfolio for Bokamoso Sebake - A personal showcase",
-  "homepage": "https://ST10440322-Bokamoso-Sebake.github.io/About-me",
+  "homepage": ".",
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
     "@tailwindcss/postcss": "^4.3.2",
