@@ -27,7 +27,7 @@ const Projects = () => {
       description: 'A comprehensive system with database integration, intuitive GUI, and automatic book data retrieval via API integration.',
       tech: ['Database', 'GUI Design', 'REST API', 'Architecture'],
       github: 'https://github.com/ST10440322-Bokamoso-Sebake/Personal-Projects27.git',
-      icon: <FiCode className="w-6 h-6 text-green-500" />
+      icon: <FiCode className="w-6 h-6 text-rose-500" />
     },
     {
       title: 'fittrackerAI',
@@ -35,7 +35,7 @@ const Projects = () => {
       description: 'An AI-powered fitness tracking application developed during a hackathon to provide intelligent workout insights (currently in progress).',
       tech: ['AI/ML', 'Hackathon', 'Fitness Tech', 'Data Tracking'],
       github: 'https://github.com/ST10440322-Bokamoso-Sebake/fittrackerAI.git',
-      icon: <FiActivity className="w-6 h-6 text-red-500" />
+      icon: <FiActivity className="w-6 h-6 text-pink-400" />
     },
     {
       title: 'BokaMarket',
@@ -52,7 +52,7 @@ const Projects = () => {
       description: 'A full-stack website for a crochet yarn market and photography business. Features a boutique, custom order wizard, and protected admin dashboard.',
       tech: ['Next.js', 'Clerk', 'Supabase', 'React'],
       github: 'https://github.com/BYM1127/BYN-main.git',
-      icon: <FiShoppingBag className="w-6 h-6 text-orange-500" />
+      icon: <FiShoppingBag className="w-6 h-6 text-fuchsia-500" />
     },
     {
       title: 'BMZtrial1',
@@ -60,7 +60,7 @@ const Projects = () => {
       description: 'A dedicated website built for a friend\'s business to establish an online presence.',
       tech: ['Web Development', 'Business'],
       github: 'https://github.com/BYM1127/BMZtrial1.git',
-      icon: <FiMonitor className="w-6 h-6 text-blue-500" />
+      icon: <FiMonitor className="w-6 h-6 text-purple-400" />
     }
   ];
 
@@ -94,7 +94,7 @@ const Projects = () => {
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
               <div className="flex justify-between items-start mb-6">
-                <div className="p-3 bg-blue-50 dark:bg-gray-800 rounded-xl group-hover:scale-110 transition-transform duration-300">
+                <div className="p-3 bg-pink-50 dark:bg-darkCard rounded-xl group-hover:scale-110 transition-transform duration-300">
                   {project.icon}
                 </div>
                 <div className="flex gap-3">

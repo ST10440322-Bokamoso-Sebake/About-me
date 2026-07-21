@@ -8,7 +8,7 @@ const Interests = () => {
       icon: <FiCode size={24} />,
       title: 'Programming',
       description: 'I love exploring new programming languages and building projects that solve real problems.',
-      colorClass: 'text-blue-500 bg-blue-50 dark:bg-blue-900/30'
+      colorClass: 'text-pink-500 bg-pink-50 dark:bg-pink-900/30'
     },
     {
       icon: <FiHeart size={24} />,
@@ -26,19 +26,19 @@ const Interests = () => {
       icon: <FiMusic size={24} />,
       title: 'Music',
       description: 'Music is a big part of my life - I enjoy discovering new artists and genres that inspire me.',
-      colorClass: 'text-indigo-500 bg-indigo-50 dark:bg-indigo-900/30'
+      colorClass: 'text-purple-500 bg-purple-50 dark:bg-purple-900/30'
     },
     {
       icon: <FiBookOpen size={24} />,
       title: 'Reading',
       description: 'I love reading books about technology, personal development, and creative pursuits.',
-      colorClass: 'text-green-500 bg-green-50 dark:bg-green-900/30'
+      colorClass: 'text-rose-500 bg-rose-50 dark:bg-rose-900/30'
     },
     {
       icon: <FiCoffee size={24} />,
       title: 'Coffee & Cafés',
       description: 'Enjoying a good cup of coffee while working or studying is one of my favorite simple pleasures.',
-      colorClass: 'text-orange-500 bg-orange-50 dark:bg-orange-900/30'
+      colorClass: 'text-fuchsia-500 bg-fuchsia-50 dark:bg-fuchsia-900/30'
     }
   ];
 
@@ -93,8 +93,8 @@ const Interests = () => {
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          <div className="bg-blue-50 dark:bg-darkCard rounded-2xl p-8 border border-blue-100 dark:border-gray-800 shadow-sm max-w-4xl mx-auto">
-            <h3 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-isaacblue to-blue-600 mb-6 text-center">A Few Things About Me</h3>
+          <div className="bg-pink-50 dark:bg-darkCard rounded-2xl p-8 border border-pink-100 dark:border-gray-800 shadow-sm max-w-4xl mx-auto">
+            <h3 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-isaacblue to-lavender mb-6 text-center">A Few Things About Me</h3>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {personalFacts.map((fact, index) => (
                 <motion.li

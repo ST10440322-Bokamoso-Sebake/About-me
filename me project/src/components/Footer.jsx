@@ -25,7 +25,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           
           <div className="lg:col-span-2">
-            <h3 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-isaacblue to-blue-600 mb-4">Bokamoso Sebake</h3>
+            <h3 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-isaacblue to-lavender mb-4">Bokamoso Sebake</h3>
             <p className="text-gray-900 dark:text-white font-medium mb-4">
               Student Head of IT | Computer Science | Voice Member & Leader
             </p>
@@ -77,7 +77,7 @@ const Footer = () => {
                 </a>
               </li>
             </ul>
-            <a href="#contact" className="inline-block px-6 py-2 bg-isaacblue hover:bg-blue-600 text-white rounded-lg font-medium transition-colors shadow-sm">
+            <a href="#contact" className="inline-block px-6 py-2 bg-isaacblue hover:bg-deepRose text-white rounded-lg font-medium transition-colors shadow-sm">
               Let's Chat
             </a>
           </div>

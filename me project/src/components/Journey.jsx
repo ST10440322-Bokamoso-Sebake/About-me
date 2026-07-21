@@ -31,40 +31,40 @@ const Journey = () => {
       title: 'Academic Journey Begins',
       description: 'Enrolled in Computer Science at Emeris University Midrand. Hit the ground running — from data structures to first game builds, every lecture fueled the fire.',
       icon: <FiBook size={22} />,
-      gradient: 'from-blue-500 to-cyan-600',
-      glow: 'shadow-blue-500/40',
+      gradient: 'from-pink-400 to-rose-500',
+      glow: 'shadow-pink-500/40',
       badge: 'Academia',
-      highlight: '#3b82f6'
+      highlight: '#ec4899'
     },
     {
       year: '2024',
       title: 'Leadership & Real-World Impact',
       description: 'Became Student Head of IT at Emeris. Led tech-driven student initiatives, mentored peers, and stepped into roles that merged technical skill with people leadership.',
       icon: <FiUsers size={22} />,
-      gradient: 'from-emerald-500 to-teal-600',
-      glow: 'shadow-emerald-500/40',
+      gradient: 'from-fuchsia-500 to-purple-500',
+      glow: 'shadow-fuchsia-500/40',
       badge: 'Leadership',
-      highlight: '#10b981'
+      highlight: '#d946ef'
     },
     {
       year: '2024',
       title: 'First Professional Contracts',
       description: 'Delivered real-world freelance and organizational projects — from business websites to full-stack platforms. Each project sharpened skills and built genuine professional experience.',
       icon: <FiBriefcase size={22} />,
-      gradient: 'from-amber-500 to-orange-600',
-      glow: 'shadow-amber-500/40',
+      gradient: 'from-purple-400 to-pink-500',
+      glow: 'shadow-purple-500/40',
       badge: 'Professional',
-      highlight: '#f59e0b'
+      highlight: '#c084fc'
     },
     {
       year: 'Present',
       title: 'Building, Shipping & Growing',
       description: 'Continuously shipping projects across game dev, e-commerce, and electrical solutions. Balancing freelance work, studies, voice leadership, and crafting a path entirely my own.',
       icon: <FiZap size={22} />,
-      gradient: 'from-isaacblue to-blue-600',
-      glow: 'shadow-blue-500/40',
+      gradient: 'from-isaacblue to-lavender',
+      glow: 'shadow-pink-500/40',
       badge: 'Now',
-      highlight: '#2563eb'
+      highlight: '#E91E8C'
     }
   ];
 
@@ -73,8 +73,8 @@ const Journey = () => {
       name: 'Emeris University Midrand',
       role: 'Student Head of IT & Computer Science Student',
       icon: <FiCpu size={20} />,
-      color: 'from-blue-500/20 to-blue-600/10 border-blue-500/30',
-      iconColor: 'text-blue-400'
+      color: 'from-pink-500/20 to-pink-600/10 border-pink-500/30',
+      iconColor: 'text-pink-400'
     },
     {
       name: 'Fusion Studio GameForge',
@@ -94,8 +94,8 @@ const Journey = () => {
       name: 'Freelance & Contracting',
       role: 'Full-Stack Developer & UI Designer',
       icon: <FiBriefcase size={20} />,
-      color: 'from-emerald-500/20 to-emerald-600/10 border-emerald-500/30',
-      iconColor: 'text-emerald-400'
+      color: 'from-fuchsia-500/20 to-fuchsia-600/10 border-fuchsia-500/30',
+      iconColor: 'text-fuchsia-400'
     },
     {
       name: "Boka's Yarn Market",
@@ -108,15 +108,15 @@ const Journey = () => {
       name: 'Imela Projects',
       role: 'Web Developer — Electrical Solutions Platform',
       icon: <FiAward size={20} />,
-      color: 'from-amber-500/20 to-amber-600/10 border-amber-500/30',
-      iconColor: 'text-amber-400'
+      color: 'from-purple-500/20 to-purple-600/10 border-purple-500/30',
+      iconColor: 'text-purple-400'
     }
   ];
 
   return (
     <section id="journey" className="py-24 bg-white dark:bg-black overflow-hidden relative">
       {/* Decorative background elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-5 dark:opacity-10 pointer-events-none" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-5 dark:opacity-10 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-5 dark:opacity-10 pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-isaacblue rounded-full mix-blend-multiply filter blur-3xl opacity-5 dark:opacity-10 pointer-events-none" />
 
@@ -131,7 +131,7 @@ const Journey = () => {
           transition={{ duration: 0.7 }}
         >
           <motion.div
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 dark:bg-blue-900/20 text-isaacblue font-medium text-sm mb-6 border border-blue-100 dark:border-blue-800/50"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-50 dark:bg-pink-900/20 text-isaacblue font-medium text-sm mb-6 border border-pink-100 dark:border-pink-800/50"
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -142,7 +142,7 @@ const Journey = () => {
           </motion.div>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white tracking-tight mb-4">
             The{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-isaacblue via-purple-500 to-blue-600">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-isaacblue via-purple-500 to-pink-400">
               Journey
             </span>
           </h2>
@@ -155,7 +155,7 @@ const Journey = () => {
         {/* Timeline */}
         <div className="relative mb-24">
           {/* Center line (desktop) */}
-          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-gray-200 dark:via-gray-800 to-transparent transform -translate-x-1/2" />
+          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-pink-200 dark:via-pink-900 to-transparent transform -translate-x-1/2" />
 
           <div className="space-y-8">
             {milestones.map((item, index) => (
@@ -264,7 +264,7 @@ const Journey = () => {
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.7, delay: 0.2 }}
         >
-          <div className="relative bg-gradient-to-br from-isaacblue/5 via-purple-500/5 to-blue-600/5 dark:from-isaacblue/10 dark:via-purple-500/10 dark:to-blue-600/10 border border-blue-100 dark:border-blue-900/50 rounded-3xl p-10 md:p-14 text-center overflow-hidden">
+          <div className="relative bg-gradient-to-br from-isaacblue/5 via-purple-500/5 to-pink-400/5 dark:from-isaacblue/10 dark:via-purple-500/10 dark:to-pink-400/10 border border-pink-100 dark:border-pink-900/50 rounded-3xl p-10 md:p-14 text-center overflow-hidden">
             {/* Decorative large quote mark */}
             <div className="absolute top-4 left-6 text-8xl text-isaacblue/10 dark:text-isaacblue/20 font-serif leading-none select-none pointer-events-none">
               "

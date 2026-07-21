@@ -7,7 +7,7 @@ const Skills = () => {
     {
       icon: <FiCode size={24} />,
       title: 'Technical Mastery',
-      colorClass: 'text-isaacblue bg-blue-50 dark:bg-blue-900/30',
+      colorClass: 'text-isaacblue bg-pink-50 dark:bg-pink-900/30',
       skills: [
         'Advanced Programming',
         'Data Structures & Algorithms',
@@ -31,7 +31,7 @@ const Skills = () => {
     {
       icon: <FiTrendingUp size={24} />,
       title: 'Professional Skills',
-      colorClass: 'text-green-600 bg-green-50 dark:bg-green-900/30',
+      colorClass: 'text-rose-500 bg-rose-50 dark:bg-rose-900/30',
       skills: [
         'Active Leadership',
         'Public Speaking',
@@ -43,7 +43,7 @@ const Skills = () => {
     {
       icon: <FiPenTool size={24} />,
       title: 'Creative Interests',
-      colorClass: 'text-orange-500 bg-orange-50 dark:bg-orange-900/30',
+      colorClass: 'text-fuchsia-500 bg-fuchsia-50 dark:bg-fuchsia-900/30',
       skills: [
         'Crochet Design',
         'Pattern Innovation',

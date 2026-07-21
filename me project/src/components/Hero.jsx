@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { FiMail, FiArrowDown, FiGithub, FiLinkedin, FiDownload, FiChevronDown } from 'react-icons/fi';
+import { FiMail, FiArrowDown, FiGithub, FiLinkedin, FiDownload, FiChevronDown, FiExternalLink } from 'react-icons/fi';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import profilePhotoImage from '../assets/images/hero-image2.jpg';
 
 const Hero = () => {
@@ -77,19 +78,27 @@ const Hero = () => {
             >
               <button 
                 onClick={scrollToContact} 
-                className="flex items-center gap-2 px-6 py-3 bg-isaacblue hover:bg-blue-600 text-white rounded-lg font-medium transition-all shadow-lg shadow-isaacblue/30 hover:shadow-isaacblue/50 transform hover:-translate-y-1"
+                className="flex items-center gap-2 px-6 py-3 bg-isaacblue hover:bg-deepRose text-white rounded-lg font-medium transition-all shadow-lg shadow-isaacblue/30 hover:shadow-isaacblue/50 transform hover:-translate-y-1"
               >
                 <FiMail /> Get In Touch
               </button>
+
+              {/* Interactive Resume Button */}
+              <Link
+                to="/resume"
+                className="flex items-center gap-2 px-6 py-3 border-2 border-isaacblue text-isaacblue hover:bg-isaacblue hover:text-white rounded-lg font-medium transition-all transform hover:-translate-y-1"
+              >
+                <FiExternalLink size={16} /> View Resume
+              </Link>
 
               {/* CV Download Dropdown */}
               <div className="relative">
                 <button
                   onClick={() => setCvDropdownOpen(!cvDropdownOpen)}
                   onBlur={() => setTimeout(() => setCvDropdownOpen(false), 150)}
-                  className="flex items-center gap-2 px-6 py-3 border-2 border-isaacblue text-isaacblue hover:bg-isaacblue hover:text-white rounded-lg font-medium transition-all transform hover:-translate-y-1"
+                  className="flex items-center gap-2 px-4 py-3 text-gray-500 dark:text-gray-400 hover:text-isaacblue dark:hover:text-isaacblue rounded-lg font-medium transition-all"
                 >
-                  <FiDownload /> Download CV <FiChevronDown className={`transition-transform ${cvDropdownOpen ? 'rotate-180' : ''}`} />
+                  <FiDownload size={18} /> <FiChevronDown className={`transition-transform ${cvDropdownOpen ? 'rotate-180' : ''}`} />
                 </button>
                 <AnimatePresence>
                   {cvDropdownOpen && (
@@ -103,7 +112,7 @@ const Hero = () => {
                       <a
                         href="/Bokamoso_Sebake_General_Resume.pdf"
                         download="Bokamoso_Sebake_CV.pdf"
-                        className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-isaacblue transition-colors"
+                        className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-pink-50 dark:hover:bg-pink-900/30 hover:text-isaacblue transition-colors"
                       >
                         <span className="text-red-500 font-bold text-xs bg-red-100 dark:bg-red-900/30 px-1.5 py-0.5 rounded">PDF</span>
                         Download as PDF
@@ -112,7 +121,7 @@ const Hero = () => {
                       <a
                         href="/Bokamoso_Sebake_General.docx"
                         download="Bokamoso_Sebake_CV.docx"
-                        className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-isaacblue transition-colors"
+                        className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-pink-50 dark:hover:bg-pink-900/30 hover:text-isaacblue transition-colors"
                       >
                         <span className="text-blue-500 font-bold text-xs bg-blue-100 dark:bg-blue-900/30 px-1.5 py-0.5 rounded">DOCX</span>
                         Download as Word

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
 import './styles/themes.css';
 import './styles/animations.css';
@@ -13,13 +14,14 @@ import Projects from './components/Projects';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import Loader from './components/Loader';
+import InteractiveResume from './pages/InteractiveResume';
 
-function App() {
+/* ── Main Portfolio Page ── */
+function Portfolio() {
   const [theme, setTheme] = useState('dark');
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Check for saved theme preference or default to 'dark' for the modern aesthetic
     const savedTheme = localStorage.getItem('theme') || 'dark';
     setTheme(savedTheme);
     document.documentElement.setAttribute('data-theme', savedTheme);
@@ -44,33 +46,23 @@ function App() {
 
   // Scroll reveal effect
   useEffect(() => {
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    };
-
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('revealed');
       });
     }, observerOptions);
-
     const elements = document.querySelectorAll('.scroll-reveal');
     elements.forEach(el => observer.observe(el));
-
     return () => {
       observer.disconnect();
-      // Clean up any observed elements
       elements.forEach(el => observer.unobserve(el));
     };
   }, []);
 
   return (
-    <div className="App dark:bg-black dark:text-white transition-colors duration-300 min-h-screen">
+    <div className="App dark:bg-dark dark:text-white transition-colors duration-300 min-h-screen">
       {isLoading && <Loader finishLoading={() => setIsLoading(false)} />}
-      
       <div className={`transition-opacity duration-1000 ${isLoading ? 'opacity-0 h-0 overflow-hidden' : 'opacity-100'}`}>
         <a href="#main-content" className="skip-to-main">Skip to main content</a>
         <Header theme={theme} toggleTheme={toggleTheme} />
@@ -90,5 +82,16 @@ function App() {
   );
 }
 
-export default App;
+/* ── Root App with Routing ── */
+function App() {
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<Portfolio />} />
+        <Route path="/resume" element={<InteractiveResume />} />
+      </Routes>
+    </Router>
+  );
+}
 
+export default App;

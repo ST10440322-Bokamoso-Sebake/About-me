@@ -54,7 +54,7 @@ const About = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <div className="bg-gray-50 dark:bg-darkCard rounded-2xl p-8 border border-gray-100 dark:border-gray-800 shadow-sm h-full">
-              <h3 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-isaacblue to-blue-600 mb-6">My Story</h3>
+              <h3 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-isaacblue to-lavender mb-6">My Story</h3>
               <div className="space-y-4 text-gray-600 dark:text-gray-300 leading-relaxed">
                 <p>
                   I am <strong className="text-gray-900 dark:text-white font-semibold">Bokamoso Sebake</strong>, a dedicated Computer Science student based in Midrand, South Africa. 
@@ -89,7 +89,7 @@ const About = () => {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.6, delay: 0.1 * index }}
               >
-                <div className="w-12 h-12 bg-blue-50 dark:bg-gray-800 rounded-xl flex items-center justify-center text-isaacblue mb-6 group-hover:scale-110 transition-transform duration-300">
+                <div className="w-12 h-12 bg-pink-50 dark:bg-darkCard rounded-xl flex items-center justify-center text-isaacblue mb-6 group-hover:scale-110 transition-transform duration-300">
                   {card.icon}
                 </div>
                 <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-3">{card.title}</h4>

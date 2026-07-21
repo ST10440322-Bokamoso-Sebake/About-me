@@ -10,21 +10,21 @@ const Contact = () => {
       title: 'Email',
       value: 'bokamoso27sebake@gmail.com',
       link: 'mailto:bokamoso27sebake@gmail.com',
-      colorClass: 'text-blue-500 bg-blue-50 dark:bg-blue-900/30'
+      colorClass: 'text-purple-500 bg-purple-50 dark:bg-purple-900/30'
     },
     {
       icon: <FiPhone size={24} />,
       title: 'Phone / WhatsApp',
       value: '079 320 0067',
       link: 'tel:+27793200067',
-      colorClass: 'text-green-500 bg-green-50 dark:bg-green-900/30'
+      colorClass: 'text-rose-500 bg-rose-50 dark:bg-rose-900/30'
     },
     {
       icon: <FiMapPin size={24} />,
       title: 'Location',
       value: 'Midrand, South Africa',
       link: '#',
-      colorClass: 'text-red-500 bg-red-50 dark:bg-red-900/30'
+      colorClass: 'text-pink-500 bg-pink-50 dark:bg-pink-900/30'
     }
   ];
 
@@ -77,7 +77,7 @@ const Contact = () => {
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             <div>
-              <h3 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-isaacblue to-blue-600 mb-6">Contact Information</h3>
+              <h3 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-isaacblue to-lavender mb-6">Contact Information</h3>
               <p className="text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
                 Feel free to reach out through any of these channels. I typically respond within 24 hours.
               </p>
