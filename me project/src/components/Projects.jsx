@@ -1,66 +1,81 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FiGithub, FiExternalLink, FiCode, FiZap, FiBox, FiActivity, FiShoppingBag, FiMonitor } from 'react-icons/fi';
+import { FiGithub, FiExternalLink, FiCode, FiZap, FiBox, FiActivity, FiShoppingBag, FiMonitor, FiImage } from 'react-icons/fi';
 
 const Projects = () => {
   const projects = [
     {
-      title: 'Binary Breakout',
-      subtitle: 'Solo-Developed Game',
-      description: 'A dedicated educational game created for student engagement with Emeris IT students. Designed as an icebreaker to help students practice binary logic while having fun.',
-      tech: ['Javascript', 'Canvas', 'Game Logic', 'Education'],
-      github: 'https://github.com/ST10440322-Bokamoso-Sebake/BinaryGame.git',
-      link: 'https://binarybreakout.netlify.app/',
-      icon: <FiZap className="w-6 h-6 text-isaacblue" />
+      title: 'IMELA-PROJECTS',
+      subtitle: 'Portfolio Website',
+      description: 'A modern, responsive portfolio designed to showcase projects and technical journey.',
+      tech: ['React', 'TailwindCSS', 'Web Design'],
+      github: 'https://github.com/BYM1127/IMELA-PROJECTS.git',
+      image: '',
+      icon: <FiMonitor className="w-16 h-16 text-isaacblue" />
     },
     {
-      title: 'Collision Point',
-      subtitle: '3D Deep Space Runner',
-      description: 'A high-fidelity, procedurally generated runner built with Godot 4.6. Features an adaptive gauntlet where intensity increases dynamically. Developed in collaboration with Fusion Studio GameForge.',
-      tech: ['Godot 4.6', 'GDScript', '3D Graphics', 'Procedural Generation'],
-      github: 'https://github.com/ST10264431/what.git',
-      icon: <FiBox className="w-6 h-6 text-purple-500" />
+      title: "Boka's Yarn Network",
+      subtitle: 'Full-Stack Platform',
+      description: 'A full-stack website for a crochet yarn market and photography business.',
+      tech: ['Next.js', 'React', 'Full-stack'],
+      github: 'https://github.com/BYM1127/BYN.git',
+      image: '',
+      icon: <FiShoppingBag className="w-16 h-16 text-fuchsia-500" />
+    },
+    {
+      title: 'DkLC',
+      subtitle: 'Software Project',
+      description: 'A collaborative application focused on streamlined user experiences and smooth interactions.',
+      tech: ['Javascript', 'Development', 'Frontend'],
+      github: 'https://github.com/BYM1127/DkLC.git',
+      image: '',
+      icon: <FiBox className="w-16 h-16 text-purple-500" />
+    },
+    {
+      title: 'Hackathon-1',
+      subtitle: 'Hackathon Submission',
+      description: 'An innovative project developed under tight deadlines during a collaborative hackathon event.',
+      tech: ['Hackathon', 'Prototyping', 'Teamwork'],
+      github: 'https://github.com/ST10440322-Bokamoso-Sebake/Hackathon-1.git',
+      image: '',
+      icon: <FiActivity className="w-16 h-16 text-rose-500" />
     },
     {
       title: 'Library Management System',
       subtitle: 'Desktop Application',
-      description: 'A comprehensive system with database integration, intuitive GUI, and automatic book data retrieval via API integration.',
+      description: 'A comprehensive system with database integration, intuitive GUI, and automatic book data retrieval via API.',
       tech: ['Database', 'GUI Design', 'REST API', 'Architecture'],
       github: 'https://github.com/ST10440322-Bokamoso-Sebake/Personal-Projects27.git',
-      icon: <FiCode className="w-6 h-6 text-rose-500" />
+      image: '',
+      icon: <FiCode className="w-16 h-16 text-pink-400" />
+    },
+    {
+      title: 'Applepie',
+      subtitle: 'Web Application',
+      description: 'A delightful frontend web application focusing on smooth animations and UI/UX design.',
+      tech: ['Frontend', 'UI/UX', 'Design'],
+      github: 'https://github.com/ST10440322-Bokamoso-Sebake/Applepie.git',
+      image: '',
+      icon: <FiMonitor className="w-16 h-16 text-pink-500" />
     },
     {
       title: 'fittrackerAI',
-      subtitle: 'Hackathon Project',
-      description: 'An AI-powered fitness tracking application developed during a hackathon to provide intelligent workout insights (currently in progress).',
-      tech: ['AI/ML', 'Hackathon', 'Fitness Tech', 'Data Tracking'],
+      subtitle: 'AI Fitness Tracking',
+      description: 'An AI-powered fitness tracking application developed to provide intelligent workout insights.',
+      tech: ['AI/ML', 'Fitness Tech', 'Data Tracking'],
       github: 'https://github.com/ST10440322-Bokamoso-Sebake/fittrackerAI.git',
-      icon: <FiActivity className="w-6 h-6 text-pink-400" />
+      image: '',
+      icon: <FiActivity className="w-16 h-16 text-purple-400" />
     },
     {
-      title: 'BokaMarket',
-      subtitle: 'Premium E-Commerce Platform',
-      description: 'A premium artisanal e-commerce platform for handcrafted items. Built with an ASP.NET Core Backend and Blazor WebAssembly Frontends, featuring JWT auth and Stripe checkout.',
-      tech: ['ASP.NET Core', 'Blazor', 'Entity Framework', 'C#'],
-      github: 'https://github.com/ST10440322-Bokamoso-Sebake/boka.git',
-      link: 'https://bym-xi.vercel.app',
-      icon: <FiShoppingBag className="w-6 h-6 text-pink-500" />
-    },
-    {
-      title: "Boka's Yarn Market",
-      subtitle: 'Full-Stack Studio Platform',
-      description: 'A full-stack website for a crochet yarn market and photography business. Features a boutique, custom order wizard, and protected admin dashboard.',
-      tech: ['Next.js', 'Clerk', 'Supabase', 'React'],
-      github: 'https://github.com/BYM1127/BYN-main.git',
-      icon: <FiShoppingBag className="w-6 h-6 text-fuchsia-500" />
-    },
-    {
-      title: 'BMZtrial1',
-      subtitle: 'Business Website',
-      description: 'A dedicated website built for a friend\'s business to establish an online presence.',
-      tech: ['Web Development', 'Business'],
-      github: 'https://github.com/BYM1127/BMZtrial1.git',
-      icon: <FiMonitor className="w-6 h-6 text-purple-400" />
+      title: 'Binary Breakout',
+      subtitle: 'Educational Game',
+      description: 'A dedicated educational game created for student engagement to practice binary logic.',
+      tech: ['Javascript', 'Canvas', 'Game Logic', 'Education'],
+      github: 'https://github.com/ST10440322-Bokamoso-Sebake/BinaryGame.git',
+      link: 'https://binarybreakout.netlify.app/',
+      image: '',
+      icon: <FiZap className="w-16 h-16 text-isaacblue" />
     }
   ];
 
@@ -79,55 +94,66 @@ const Projects = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white tracking-tight">Projects & Repository</h2>
           </div>
           <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl">
-            A look into my technical journey, from solo games to collaborative hackathon work and premium full-stack web applications.
+            A look into my technical journey across various repositories. Screenshots coming soon!
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           {projects.map((project, index) => (
             <motion.div
               key={index}
-              className="bg-white dark:bg-darkCard rounded-2xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col h-full"
+              className="bg-white dark:bg-darkCard rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col h-full overflow-hidden"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <div className="flex justify-between items-start mb-6">
-                <div className="p-3 bg-pink-50 dark:bg-darkCard rounded-xl group-hover:scale-110 transition-transform duration-300">
-                  {project.icon}
-                </div>
-                <div className="flex gap-3">
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-isaacblue transition-colors" aria-label="Github Repository">
-                    <FiGithub size={20} />
-                  </a>
-                  {project.link && (
-                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-isaacblue transition-colors" aria-label="Live Demo">
-                      <FiExternalLink size={20} />
-                    </a>
-                  )}
-                </div>
+              {/* Project Image Banner / Placeholder */}
+              <div className="h-48 w-full bg-pink-50 dark:bg-gray-800 relative overflow-hidden flex items-center justify-center">
+                {project.image ? (
+                  <img 
+                    src={project.image} 
+                    alt={project.title} 
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                  />
+                ) : (
+                  <div className="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500 opacity-70 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-110 transform">
+                    {project.icon}
+                    <span className="text-xs font-medium mt-2 flex items-center gap-1"><FiImage /> No Screenshot Yet</span>
+                  </div>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               </div>
-              
-              <div className="flex-1">
-                <span className="text-xs font-semibold tracking-wider text-isaacblue uppercase mb-2 block">{project.subtitle}</span>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-isaacblue transition-colors">{project.title}</h3>
-                <p className="text-gray-600 dark:text-gray-400 text-sm mb-6 leading-relaxed">
+
+              <div className="p-6 flex-1 flex flex-col">
+                <div className="flex justify-between items-start mb-3">
+                  <span className="text-xs font-semibold tracking-wider text-isaacblue uppercase">{project.subtitle}</span>
+                  <div className="flex gap-2">
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-isaacblue transition-colors p-1 bg-gray-50 dark:bg-gray-800 rounded-md" aria-label="Github Repository">
+                      <FiGithub size={16} />
+                    </a>
+                    {project.link && (
+                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-isaacblue transition-colors p-1 bg-gray-50 dark:bg-gray-800 rounded-md" aria-label="Live Demo">
+                        <FiExternalLink size={16} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+                
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-isaacblue transition-colors">{project.title}</h3>
+                <p className="text-gray-600 dark:text-gray-400 text-sm mb-6 leading-relaxed line-clamp-3">
                   {project.description}
                 </p>
-              </div>
-              
-              <div className="mt-auto pt-6 border-t border-gray-100 dark:border-gray-800">
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tech.map((tag, i) => (
-                    <span key={i} className="text-xs font-medium px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-md">
-                      {tag}
-                    </span>
-                  ))}
+                
+                <div className="mt-auto pt-4 border-t border-gray-100 dark:border-gray-800">
+                  <div className="flex flex-wrap gap-2">
+                    {project.tech.map((tag, i) => (
+                      <span key={i} className="text-[10px] font-medium px-2 py-1 bg-pink-50 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-md">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-isaacblue hover:text-blue-700 transition-colors">
-                  View Repository <FiGithub size={16} />
-                </a>
               </div>
             </motion.div>
           ))}
