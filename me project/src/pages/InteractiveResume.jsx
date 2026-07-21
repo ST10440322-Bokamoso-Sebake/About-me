@@ -17,7 +17,7 @@ const resumeData = {
     tagline: 'Building digital worlds one line at a time — with creativity, curiosity, and a whole lot of heart.',
     email: 'bokamoso27sebake@gmail.com',
     phone: '079 320 0067',
-    location: 'Midrand, South Africa',
+    location: 'Remote / Available Worldwide',
     github: 'https://github.com/ST10440322-Bokamoso-Sebake',
     instagram: 'https://www.instagram.com/bokamoso1127?igsh=aHA4dDkzem1tbHhu',
     tiktok: 'https://www.tiktok.com/@rainbow27ghost',

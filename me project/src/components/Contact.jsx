@@ -22,7 +22,7 @@ const Contact = () => {
     {
       icon: <FiMapPin size={24} />,
       title: 'Location',
-      value: 'Midrand, South Africa',
+      value: 'Available Worldwide',
       link: '#',
       colorClass: 'text-purple-500 bg-purple-50 dark:bg-purple-900/30'
     }

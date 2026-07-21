@@ -57,7 +57,7 @@ const About = () => {
               <h3 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-isaacblue to-lavender mb-6">My Story</h3>
               <div className="space-y-4 text-gray-600 dark:text-gray-300 leading-relaxed">
                 <p>
-                  I am <strong className="text-gray-900 dark:text-white font-semibold">Bokamoso Sebake</strong>, a dedicated Computer Science student based in Midrand, South Africa. 
+                  I am <strong className="text-gray-900 dark:text-white font-semibold">Bokamoso Sebake</strong>, a dedicated Computer Science student. 
                   I currently serve as the <strong className="text-gray-900 dark:text-white font-semibold">Student Head of IT in Computer Science</strong> and am a <strong className="text-gray-900 dark:text-white font-semibold">Voice member</strong>, 
                   actively involved in leadership within my academic community.
                 </p>

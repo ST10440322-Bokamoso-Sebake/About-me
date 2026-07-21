@@ -374,7 +374,7 @@ This project is private and personal. All rights reserved.
 
 **Bokamoso Sebake**
 - Email: rainbow11272005@gmail.com
-- Location: Midrand, South Africa
+- Location: Remote / Available Worldwide
 - Instagram: [@bokamoso1127](https://www.instagram.com/bokamoso1127)
 - TikTok: [@rainbow27ghost](https://www.tiktok.com/@rainbow27ghost)
 
