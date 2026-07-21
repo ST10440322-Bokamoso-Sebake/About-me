@@ -24,9 +24,11 @@ A modern, responsive personal portfolio website built with React. This portfolio
 
 ### Core Features
 - **Personal Hero Section** - Dynamic introduction with animated particle background, personal stats, and profile photo
+- **Interactive Resume** - Dedicated `/resume` route featuring a unique interactive HTML resume based on standard PDFs
 - **About Me** - Personal story, values, and personality showcase
 - **Interests & Hobbies** - Interactive cards displaying personal interests and hobbies
 - **My Journey** - Timeline visualization of personal growth and experiences
+- **Projects Showcase** - Curated list of personal and academic GitHub projects
 - **Skills & Abilities** - Clean list of technical and personal skills (no percentages)
 - **Contact Section** - Direct contact links (email, phone, social media) without form
 
@@ -78,9 +80,10 @@ Before you begin, ensure you have the following installed:
 
 ### Installation
 
-1. **Clone or navigate to the project directory:**
+1. **Clone the repository:**
    ```bash
-   cd "C:\Users\Esther\Desktop\Persoanl github projects\me project"
+   git clone https://github.com/ST10440322-Bokamoso-Sebake/About-me.git
+   cd About-me/me\ project
    ```
 
 2. **Install dependencies:**
@@ -387,5 +390,5 @@ This project is private and personal. All rights reserved.
 
 ---
 
-**Last Updated**: January 2025
-**Version**: 1.0.0
+**Last Updated**: July 2026
+**Version**: 1.1.0
