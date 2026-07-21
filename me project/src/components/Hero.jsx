@@ -165,30 +165,7 @@ const Hero = () => {
                 />
               </div>
               
-              {/* Floating badges */}
-              <motion.div 
-                className="absolute -right-4 top-10 bg-white dark:bg-gray-800 p-3 rounded-xl shadow-xl border border-gray-100 dark:border-gray-700 flex items-center gap-3"
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <div className="bg-blue-100 dark:bg-blue-900/30 p-2 rounded-lg text-isaacblue">💻</div>
-                <div>
-                  <p className="text-sm font-bold text-gray-900 dark:text-white">IT Head</p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">In CS</p>
-                </div>
-              </motion.div>
 
-              <motion.div 
-                className="absolute -left-4 bottom-10 bg-white dark:bg-gray-800 p-3 rounded-xl shadow-xl border border-gray-100 dark:border-gray-700 flex items-center gap-3"
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-              >
-                <div className="bg-purple-100 dark:bg-purple-900/30 p-2 rounded-lg text-purple-600">🎵</div>
-                <div>
-                  <p className="text-sm font-bold text-gray-900 dark:text-white">Voice</p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">Member</p>
-                </div>
-              </motion.div>
             </div>
           </motion.div>
         </div>
