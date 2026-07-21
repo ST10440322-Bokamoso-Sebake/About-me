@@ -112,7 +112,7 @@ const Hero = () => {
                       <a
                         href="/Bokamoso_Sebake_General_Resume.pdf"
                         download="Bokamoso_Sebake_CV.pdf"
-                        className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-pink-50 dark:hover:bg-pink-900/30 hover:text-isaacblue transition-colors"
+                        className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-purple-50 dark:hover:bg-purple-900/30 hover:text-isaacblue transition-colors"
                       >
                         <span className="text-red-500 font-bold text-xs bg-red-100 dark:bg-red-900/30 px-1.5 py-0.5 rounded">PDF</span>
                         Download as PDF
@@ -121,7 +121,7 @@ const Hero = () => {
                       <a
                         href="/Bokamoso_Sebake_General.docx"
                         download="Bokamoso_Sebake_CV.docx"
-                        className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-pink-50 dark:hover:bg-pink-900/30 hover:text-isaacblue transition-colors"
+                        className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-purple-50 dark:hover:bg-purple-900/30 hover:text-isaacblue transition-colors"
                       >
                         <span className="text-blue-500 font-bold text-xs bg-blue-100 dark:bg-blue-900/30 px-1.5 py-0.5 rounded">DOCX</span>
                         Download as Word

@@ -7,15 +7,15 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        isaacblue: '#E91E8C',   // Hot pink — keeps all isaacblue references working as pink
+        isaacblue: '#8B5CF6',   // Vivid Purple (replaces Hot pink)
         isaactext: '#9ca3af',
-        dark: '#0c0914',         // Deep purple-black (dark mode bg)
-        darkCard: '#160f28',     // Dark purple (dark mode cards)
-        lavender: '#A855F7',
-        roseGold: '#E8A598',
-        blush: '#FFB3C6',
-        deepRose: '#C2185B',
-        glow: '#FF6B9D',
+        dark: '#0A001A',         // Deep purple-black (dark mode bg)
+        darkCard: '#1D0B3B',     // Dark purple (dark mode cards)
+        lavender: '#C4B5FD',     // Violet 300
+        roseGold: '#D8B4E2',     // Soft Lilac
+        blush: '#E9D5FF',        // Purple 200
+        deepRose: '#6D28D9',     // Violet 700
+        glow: '#A855F7',         // Purple 500
       },
       fontFamily: {
         sans: ['Quicksand', 'Inter', 'sans-serif'],

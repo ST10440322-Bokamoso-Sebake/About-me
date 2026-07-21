@@ -17,14 +17,14 @@ const Contact = () => {
       title: 'Phone / WhatsApp',
       value: '079 320 0067',
       link: 'tel:+27793200067',
-      colorClass: 'text-rose-500 bg-rose-50 dark:bg-rose-900/30'
+      colorClass: 'text-fuchsia-500 bg-fuchsia-50 dark:bg-fuchsia-900/30'
     },
     {
       icon: <FiMapPin size={24} />,
       title: 'Location',
       value: 'Midrand, South Africa',
       link: '#',
-      colorClass: 'text-pink-500 bg-pink-50 dark:bg-pink-900/30'
+      colorClass: 'text-purple-500 bg-purple-50 dark:bg-purple-900/30'
     }
   ];
 

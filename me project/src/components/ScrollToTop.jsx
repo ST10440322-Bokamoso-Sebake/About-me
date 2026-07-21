@@ -29,7 +29,7 @@ const ScrollToTop = () => {
     <AnimatePresence>
       {isVisible && (
         <motion.button
-          className="fixed bottom-8 right-8 z-50 p-3 bg-isaacblue text-white rounded-full shadow-lg shadow-isaacblue/30 hover:bg-deepRose hover:shadow-xl transition-all focus:outline-none focus:ring-4 focus:ring-pink-300 dark:focus:ring-pink-800"
+          className="fixed bottom-8 right-8 z-50 p-3 bg-isaacblue text-white rounded-full shadow-lg shadow-isaacblue/30 hover:bg-deepRose hover:shadow-xl transition-all focus:outline-none focus:ring-4 focus:ring-purple-300 dark:focus:ring-purple-800"
           onClick={scrollToTop}
           initial={{ opacity: 0, scale: 0.5, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}

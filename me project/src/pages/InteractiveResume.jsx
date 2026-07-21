@@ -179,12 +179,12 @@ function drawPetal(ctx, x, y, size, rot, color, opacity) {
 const ProfileSection = () => (
   <div className="space-y-6">
     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-      <div className="w-20 h-20 rounded-full bg-gradient-to-br from-pink-400 to-purple-500 flex items-center justify-center text-white text-2xl font-bold font-serif shrink-0 shadow-lg shadow-pink-500/30">
+      <div className="w-20 h-20 rounded-full bg-gradient-to-br from-purple-400 to-purple-500 flex items-center justify-center text-white text-2xl font-bold font-serif shrink-0 shadow-lg shadow-purple-500/30">
         BS
       </div>
       <div>
         <h3 className="text-2xl font-bold text-white font-serif">{resumeData.profile.name}</h3>
-        <p className="text-pink-300 font-medium mt-1">{resumeData.profile.title}</p>
+        <p className="text-purple-300 font-medium mt-1">{resumeData.profile.title}</p>
         <p className="text-gray-400 text-sm mt-2 italic leading-relaxed max-w-md">{resumeData.profile.tagline}</p>
       </div>
     </div>
@@ -198,9 +198,9 @@ const ProfileSection = () => (
         { icon: FaTiktok, label: '@rainbow27ghost', href: resumeData.profile.tiktok },
       ].map((item, i) => (
         <a key={i} href={item.href} target={item.href.startsWith('http') ? '_blank' : '_self'} rel="noopener noreferrer"
-          className="flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-pink-500/10 border border-white/10 hover:border-pink-400/40 transition-all group">
-          <item.icon className="text-pink-400 shrink-0" size={16} />
-          <span className="text-gray-300 text-sm group-hover:text-pink-300 transition-colors truncate">{item.label}</span>
+          className="flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-purple-500/10 border border-white/10 hover:border-purple-400/40 transition-all group">
+          <item.icon className="text-purple-400 shrink-0" size={16} />
+          <span className="text-gray-300 text-sm group-hover:text-purple-300 transition-colors truncate">{item.label}</span>
         </a>
       ))}
     </div>
@@ -240,7 +240,7 @@ const EducationSection = () => (
 const ExperienceSection = () => (
   <div className="space-y-5">
     {resumeData.experience.map((exp, i) => (
-      <div key={i} className="rounded-xl p-4 bg-white/5 border border-white/10 hover:border-pink-400/20 transition-all">
+      <div key={i} className="rounded-xl p-4 bg-white/5 border border-white/10 hover:border-purple-400/20 transition-all">
         <div className="flex items-start gap-3">
           <div className="w-2 h-full min-h-[48px] rounded-full shrink-0 mt-1" style={{ background: exp.color }} />
           <div className="flex-1">
@@ -272,13 +272,13 @@ const ExperienceSection = () => (
 const SkillsSection = () => (
   <div className="space-y-6">
     <div>
-      <h3 className="text-pink-300 font-semibold text-sm uppercase tracking-widest mb-4">Technical Skills</h3>
+      <h3 className="text-purple-300 font-semibold text-sm uppercase tracking-widest mb-4">Technical Skills</h3>
       <div className="space-y-3">
         {resumeData.skills.technical.map((skill, i) => (
           <div key={i}>
             <div className="flex justify-between text-sm mb-1">
               <span className="text-gray-300">{skill.name}</span>
-              <span className="text-pink-400 font-medium">{skill.level}%</span>
+              <span className="text-purple-400 font-medium">{skill.level}%</span>
             </div>
             <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
               <motion.div
@@ -302,10 +302,10 @@ const SkillsSection = () => (
       </div>
     </div>
     <div>
-      <h3 className="text-rose-300 font-semibold text-sm uppercase tracking-widest mb-3">Tools & Platforms</h3>
+      <h3 className="text-fuchsia-300 font-semibold text-sm uppercase tracking-widest mb-3">Tools & Platforms</h3>
       <div className="flex flex-wrap gap-2">
         {resumeData.skills.tools.map((t, i) => (
-          <span key={i} className="text-xs px-3 py-1.5 rounded-full bg-pink-500/15 text-pink-300 border border-pink-400/25">{t}</span>
+          <span key={i} className="text-xs px-3 py-1.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-400/25">{t}</span>
         ))}
       </div>
     </div>
@@ -315,16 +315,16 @@ const SkillsSection = () => (
 const ProjectsSection = () => (
   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
     {resumeData.projects.map((proj, i) => (
-      <div key={i} className="rounded-xl p-4 bg-white/5 border border-white/10 hover:border-pink-400/30 transition-all group relative overflow-hidden">
+      <div key={i} className="rounded-xl p-4 bg-white/5 border border-white/10 hover:border-purple-400/30 transition-all group relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-0.5" style={{ background: proj.color }} />
         <div className="flex justify-between items-start">
           <div>
-            <h4 className="text-white font-bold text-sm group-hover:text-pink-300 transition-colors">{proj.title}</h4>
+            <h4 className="text-white font-bold text-sm group-hover:text-purple-300 transition-colors">{proj.title}</h4>
             <p className="text-gray-500 text-xs mt-0.5">{proj.subtitle}</p>
           </div>
           {proj.link && (
             <a href={proj.link} target="_blank" rel="noopener noreferrer"
-              className="text-gray-600 hover:text-pink-400 transition-colors">
+              className="text-gray-600 hover:text-purple-400 transition-colors">
               <FiCode size={14} />
             </a>
           )}
@@ -473,7 +473,7 @@ const InteractiveResume = () => {
       {/* ── Top Navigation Bar ── */}
       <div className="absolute top-0 left-0 right-0 z-50 flex justify-between items-center px-6 py-4">
         <Link to="/"
-          className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-pink-300 hover:text-white border border-pink-500/30 hover:border-pink-400 bg-black/30 backdrop-blur-md transition-all hover:bg-pink-500/10">
+          className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-purple-300 hover:text-white border border-purple-500/30 hover:border-purple-400 bg-black/30 backdrop-blur-md transition-all hover:bg-purple-500/10">
           <FiArrowLeft size={16} /> Back to Portfolio
         </Link>
 
@@ -482,7 +482,7 @@ const InteractiveResume = () => {
           <button
             onClick={() => setCvDropdownOpen(!cvDropdownOpen)}
             onBlur={() => setTimeout(() => setCvDropdownOpen(false), 150)}
-            className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-white border border-pink-400/50 bg-black/30 backdrop-blur-md hover:bg-pink-500/20 hover:border-pink-400 transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-white border border-purple-400/50 bg-black/30 backdrop-blur-md hover:bg-purple-500/20 hover:border-purple-400 transition-all"
           >
             <FiDownload size={15} /> Download CV
           </button>
@@ -492,17 +492,17 @@ const InteractiveResume = () => {
                 initial={{ opacity: 0, y: -8, scale: 0.95 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.95 }}
-                className="absolute top-full right-0 mt-2 w-52 rounded-2xl overflow-hidden shadow-xl border border-pink-500/20 z-50"
+                className="absolute top-full right-0 mt-2 w-52 rounded-2xl overflow-hidden shadow-xl border border-purple-500/20 z-50"
                 style={{ background: 'rgba(22, 15, 40, 0.95)', backdropFilter: 'blur(16px)' }}
               >
                 <a href="/Bokamoso_Sebake_General_Resume.pdf" download="Bokamoso_Sebake_CV.pdf"
-                  className="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:bg-pink-500/20 hover:text-pink-300 transition-colors">
+                  className="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:bg-purple-500/20 hover:text-purple-300 transition-colors">
                   <span className="text-red-400 font-bold text-xs bg-red-900/40 px-1.5 py-0.5 rounded">PDF</span>
                   Download as PDF
                 </a>
                 <div className="border-t border-white/5" />
                 <a href="/Bokamoso_Sebake_General.docx" download="Bokamoso_Sebake_CV.docx"
-                  className="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:bg-pink-500/20 hover:text-pink-300 transition-colors">
+                  className="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:bg-purple-500/20 hover:text-purple-300 transition-colors">
                   <span className="text-blue-400 font-bold text-xs bg-blue-900/40 px-1.5 py-0.5 rounded">DOCX</span>
                   Download as Word
                 </a>
@@ -522,7 +522,7 @@ const InteractiveResume = () => {
           >
             {/* Decorative ring */}
             <motion.div
-              className="absolute w-80 h-80 rounded-full border border-pink-500/15"
+              className="absolute w-80 h-80 rounded-full border border-purple-500/15"
               animate={{ rotate: 360, scale: [1, 1.05, 1] }}
               transition={{ rotate: { duration: 20, repeat: Infinity, ease: 'linear' }, scale: { duration: 4, repeat: Infinity } }}
             />
@@ -538,7 +538,7 @@ const InteractiveResume = () => {
               transition={{ delay: 0.3, duration: 0.8 }}
               className="relative z-10"
             >
-              <div className="text-xs font-semibold tracking-[0.4em] text-pink-400/70 uppercase mb-6">
+              <div className="text-xs font-semibold tracking-[0.4em] text-purple-400/70 uppercase mb-6">
                 ✦ Interactive Resume ✦
               </div>
 
@@ -656,7 +656,7 @@ const InteractiveResume = () => {
               animate={{ opacity: 1 }}
               transition={{ delay: 1 }}
             >
-              <div className="w-32 h-32 rounded-full border border-pink-500/10"
+              <div className="w-32 h-32 rounded-full border border-purple-500/10"
                 style={{ boxShadow: 'inset 0 0 30px rgba(233,30,140,0.05)' }} />
             </motion.div>
           </motion.div>
@@ -710,7 +710,7 @@ const InteractiveResume = () => {
                 {stations.map(s => (
                   <button key={s.id}
                     onClick={() => setActiveSection(s.id)}
-                    className={`text-xs px-3 py-1.5 rounded-full border transition-all whitespace-nowrap font-medium ${activeSection === s.id ? 'text-white' : 'text-gray-500 border-white/10 hover:border-pink-400/30 hover:text-gray-300'}`}
+                    className={`text-xs px-3 py-1.5 rounded-full border transition-all whitespace-nowrap font-medium ${activeSection === s.id ? 'text-white' : 'text-gray-500 border-white/10 hover:border-purple-400/30 hover:text-gray-300'}`}
                     style={activeSection === s.id ? { background: s.color + '30', borderColor: s.color + '60', color: s.color } : {}}>
                     {s.label}
                   </button>

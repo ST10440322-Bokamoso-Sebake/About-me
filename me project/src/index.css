@@ -17,17 +17,17 @@
    CSS Variables — Light Mode
    ======================== */
 :root {
-  --primary: #E91E8C;
-  --secondary: #C2185B;
-  --accent: #A855F7;
-  --background: #FFF0F8;
+  --primary: #8B5CF6;
+  --secondary: #6D28D9;
+  --accent: #C4B5FD;
+  --background: #F5F3FF;
   --surface: #FFFFFF;
-  --text-primary: #1A0510;
-  --text-secondary: #6B4255;
-  --border: #FFD6E8;
-  --shadow: rgba(233, 30, 140, 0.08);
-  --shadow-strong: rgba(233, 30, 140, 0.18);
-  --gradient: linear-gradient(135deg, #E91E8C 0%, #A855F7 100%);
+  --text-primary: #2E1065;
+  --text-secondary: #4C1D95;
+  --border: #EDE9FE;
+  --shadow: rgba(139, 92, 246, 0.08);
+  --shadow-strong: rgba(139, 92, 246, 0.18);
+  --gradient: linear-gradient(135deg, #8B5CF6 0%, #C4B5FD 100%);
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 }
 
@@ -35,17 +35,17 @@
    CSS Variables — Dark Mode
    ======================== */
 [data-theme="dark"] {
-  --primary: #FF6B9D;
-  --secondary: #E91E8C;
-  --accent: #C084FC;
-  --background: #0C0914;
-  --surface: #160F28;
-  --text-primary: #FDF0F7;
-  --text-secondary: #CCA8BC;
-  --border: #2D1640;
-  --shadow: rgba(255, 107, 157, 0.12);
-  --shadow-strong: rgba(255, 107, 157, 0.25);
-  --gradient: linear-gradient(135deg, #FF6B9D 0%, #C084FC 100%);
+  --primary: #A78BFA;
+  --secondary: #8B5CF6;
+  --accent: #E9D5FF;
+  --background: #0A001A;
+  --surface: #1D0B3B;
+  --text-primary: #F5F3FF;
+  --text-secondary: #C4B5FD;
+  --border: #2E1065;
+  --shadow: rgba(167, 139, 250, 0.12);
+  --shadow-strong: rgba(167, 139, 250, 0.25);
+  --gradient: linear-gradient(135deg, #A78BFA 0%, #C4B5FD 100%);
 }
 
 body {
@@ -81,27 +81,27 @@ img {
 }
 
 /* ========================
-   Custom Scrollbar — Pink
+   Custom Scrollbar — Purple
    ======================== */
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: var(--background); }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #E91E8C, #A855F7);
+  background: linear-gradient(to bottom, #8B5CF6, #C4B5FD);
   border-radius: 10px;
 }
-::-webkit-scrollbar-thumb:hover { background: #E91E8C; }
+::-webkit-scrollbar-thumb:hover { background: #8B5CF6; }
 
 /* ========================
-   Text Selection — Pink
+   Text Selection — Purple
    ======================== */
-::selection { background-color: #E91E8C; color: white; }
-::-moz-selection { background-color: #E91E8C; color: white; }
+::selection { background-color: #8B5CF6; color: white; }
+::-moz-selection { background-color: #8B5CF6; color: white; }
 
 /* ========================
    Accessibility
    ======================== */
 *:focus-visible {
-  outline: 2px solid #E91E8C;
+  outline: 2px solid #8B5CF6;
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -110,7 +110,7 @@ img {
   position: absolute;
   top: -40px;
   left: 0;
-  background: #E91E8C;
+  background: #8B5CF6;
   color: white;
   padding: 0.5rem 1rem;
   text-decoration: none;
@@ -136,7 +136,7 @@ img {
    Gradient Text Utility
    ======================== */
 .text-gradient-girly {
-  background: linear-gradient(135deg, #E91E8C, #A855F7, #E8A598);
+  background: linear-gradient(135deg, #8B5CF6, #C4B5FD, #D8B4E2);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -163,14 +163,14 @@ img {
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 107, 157, 0.2);
+  border: 1px solid rgba(139, 92, 246, 0.2);
 }
 
 .glass-dark {
-  background: rgba(22, 15, 40, 0.7);
+  background: rgba(10, 0, 26, 0.7);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 107, 157, 0.15);
+  border: 1px solid rgba(167, 139, 250, 0.15);
 }
 
 /* ========================

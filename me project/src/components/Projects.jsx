@@ -20,7 +20,7 @@ const Projects = () => {
       tech: ['Next.js', 'React', 'Full-stack'],
       github: 'https://github.com/BYM1127/BYN.git',
       image: '',
-      icon: <FiShoppingBag className="w-16 h-16 text-fuchsia-500" />
+      icon: <FiShoppingBag className="w-16 h-16 text-violet-500" />
     },
     {
       title: 'DkLC',
@@ -38,7 +38,7 @@ const Projects = () => {
       tech: ['Hackathon', 'Prototyping', 'Teamwork'],
       github: 'https://github.com/ST10440322-Bokamoso-Sebake/Hackathon-1.git',
       image: '',
-      icon: <FiActivity className="w-16 h-16 text-rose-500" />
+      icon: <FiActivity className="w-16 h-16 text-fuchsia-500" />
     },
     {
       title: 'Library Management System',
@@ -47,7 +47,7 @@ const Projects = () => {
       tech: ['Database', 'GUI Design', 'REST API', 'Architecture'],
       github: 'https://github.com/ST10440322-Bokamoso-Sebake/Personal-Projects27.git',
       image: '',
-      icon: <FiCode className="w-16 h-16 text-pink-400" />
+      icon: <FiCode className="w-16 h-16 text-purple-400" />
     },
     {
       title: 'Applepie',
@@ -56,7 +56,7 @@ const Projects = () => {
       tech: ['Frontend', 'UI/UX', 'Design'],
       github: 'https://github.com/ST10440322-Bokamoso-Sebake/Applepie.git',
       image: '',
-      icon: <FiMonitor className="w-16 h-16 text-pink-500" />
+      icon: <FiMonitor className="w-16 h-16 text-purple-500" />
     },
     {
       title: 'fittrackerAI',
@@ -110,7 +110,7 @@ const Projects = () => {
             >
               <div className="p-6 flex-1 flex flex-col">
                 <div className="flex justify-between items-start mb-6">
-                  <div className="p-3 bg-pink-50 dark:bg-darkCard rounded-xl group-hover:scale-110 transition-transform duration-300">
+                  <div className="p-3 bg-purple-50 dark:bg-darkCard rounded-xl group-hover:scale-110 transition-transform duration-300">
                     {project.icon}
                   </div>
                   <div className="flex gap-2">
@@ -134,7 +134,7 @@ const Projects = () => {
                 <div className="mt-auto pt-4 border-t border-gray-100 dark:border-gray-800">
                   <div className="flex flex-wrap gap-2">
                     {project.tech.map((tag, i) => (
-                      <span key={i} className="text-[10px] font-medium px-2 py-1 bg-pink-50 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-md">
+                      <span key={i} className="text-[10px] font-medium px-2 py-1 bg-purple-50 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-md">
                         {tag}
                       </span>
                     ))}

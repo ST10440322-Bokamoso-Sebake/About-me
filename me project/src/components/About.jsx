@@ -89,7 +89,7 @@ const About = () => {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.6, delay: 0.1 * index }}
               >
-                <div className="w-12 h-12 bg-pink-50 dark:bg-darkCard rounded-xl flex items-center justify-center text-isaacblue mb-6 group-hover:scale-110 transition-transform duration-300">
+                <div className="w-12 h-12 bg-purple-50 dark:bg-darkCard rounded-xl flex items-center justify-center text-isaacblue mb-6 group-hover:scale-110 transition-transform duration-300">
                   {card.icon}
                 </div>
                 <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-3">{card.title}</h4>
