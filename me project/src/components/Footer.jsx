@@ -1,6 +1,6 @@
 import React from 'react';
 import { FiHeart, FiInstagram, FiMail } from 'react-icons/fi';
-import { FaFacebook, FaTiktok, FaWhatsapp } from 'react-icons/fa';
+import { FaTiktok, FaWhatsapp } from 'react-icons/fa';
 
 const Footer = () => {
   const quickLinks = [
@@ -16,7 +16,6 @@ const Footer = () => {
   const socialLinks = [
     { icon: <FiInstagram size={20} />, link: 'https://www.instagram.com/bokamoso1127?igsh=aHA4dDkzem1tbHhu', label: 'Instagram', hoverClass: 'hover:text-[#E4405F]' },
     { icon: <FaTiktok size={20} />, link: 'https://www.tiktok.com/@rainbow27ghost?_r=1&_t=ZS-92hyWZQZRIO', label: 'TikTok', hoverClass: 'hover:text-gray-900 dark:hover:text-white' },
-    { icon: <FaFacebook size={20} />, link: 'https://facebook.com/bokasyarnmarket', label: 'Facebook', hoverClass: 'hover:text-[#1877F2]' },
     { icon: <FaWhatsapp size={20} />, link: 'https://wa.me/27793200067', label: 'WhatsApp', hoverClass: 'hover:text-[#25D366]' }
   ];
 

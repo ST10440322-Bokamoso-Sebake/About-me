@@ -1,6 +1,6 @@
 import React from 'react';
 import { FiMail, FiPhone, FiMapPin, FiInstagram } from 'react-icons/fi';
-import { FaFacebook, FaTiktok, FaWhatsapp } from 'react-icons/fa';
+import { FaTiktok, FaWhatsapp } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 
 const Contact = () => {
@@ -42,13 +42,6 @@ const Contact = () => {
       handle: '@rainbow27ghost',
       link: 'https://www.tiktok.com/@rainbow27ghost?_r=1&_t=ZS-92hyWZQZRIO',
       hoverClass: 'hover:text-gray-900 dark:hover:text-white'
-    },
-    {
-      icon: <FaFacebook size={24} />,
-      name: 'Facebook',
-      handle: 'Bokamoso Sebake',
-      link: 'https://facebook.com/bokasyarnmarket',
-      hoverClass: 'hover:text-[#1877F2]'
     },
     {
       icon: <FaWhatsapp size={24} />,

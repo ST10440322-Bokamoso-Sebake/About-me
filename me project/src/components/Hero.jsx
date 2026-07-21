@@ -1,9 +1,11 @@
-import React from 'react';
-import { FiMail, FiArrowDown, FiGithub, FiLinkedin, FiTwitter } from 'react-icons/fi';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { FiMail, FiArrowDown, FiGithub, FiLinkedin, FiDownload, FiChevronDown } from 'react-icons/fi';
+import { motion, AnimatePresence } from 'framer-motion';
 import profilePhotoImage from '../assets/images/hero-image2.jpg';
 
 const Hero = () => {
+  const [cvDropdownOpen, setCvDropdownOpen] = useState(false);
+
   const scrollToContact = () => {
     const contactSection = document.querySelector('#contact');
     if (contactSection) {
@@ -79,12 +81,52 @@ const Hero = () => {
               >
                 <FiMail /> Get In Touch
               </button>
+
+              {/* CV Download Dropdown */}
+              <div className="relative">
+                <button
+                  onClick={() => setCvDropdownOpen(!cvDropdownOpen)}
+                  onBlur={() => setTimeout(() => setCvDropdownOpen(false), 150)}
+                  className="flex items-center gap-2 px-6 py-3 border-2 border-isaacblue text-isaacblue hover:bg-isaacblue hover:text-white rounded-lg font-medium transition-all transform hover:-translate-y-1"
+                >
+                  <FiDownload /> Download CV <FiChevronDown className={`transition-transform ${cvDropdownOpen ? 'rotate-180' : ''}`} />
+                </button>
+                <AnimatePresence>
+                  {cvDropdownOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.15 }}
+                      className="absolute top-full mt-2 left-0 w-52 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl shadow-xl overflow-hidden z-50"
+                    >
+                      <a
+                        href="/Bokamoso_Sebake_General_Resume.pdf"
+                        download="Bokamoso_Sebake_CV.pdf"
+                        className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-isaacblue transition-colors"
+                      >
+                        <span className="text-red-500 font-bold text-xs bg-red-100 dark:bg-red-900/30 px-1.5 py-0.5 rounded">PDF</span>
+                        Download as PDF
+                      </a>
+                      <div className="border-t border-gray-100 dark:border-gray-800" />
+                      <a
+                        href="/Bokamoso_Sebake_General.docx"
+                        download="Bokamoso_Sebake_CV.docx"
+                        className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-isaacblue transition-colors"
+                      >
+                        <span className="text-blue-500 font-bold text-xs bg-blue-100 dark:bg-blue-900/30 px-1.5 py-0.5 rounded">DOCX</span>
+                        Download as Word
+                      </a>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
               
-              <div className="flex items-center gap-4 ml-4">
-                <a href="#" className="p-2 text-gray-500 hover:text-isaacblue dark:text-gray-400 dark:hover:text-isaacblue transition-colors">
+              <div className="flex items-center gap-4 ml-2">
+                <a href="https://github.com/ST10440322-Bokamoso-Sebake" target="_blank" rel="noopener noreferrer" className="p-2 text-gray-500 hover:text-isaacblue dark:text-gray-400 dark:hover:text-isaacblue transition-colors">
                   <FiGithub size={24} />
                 </a>
-                <a href="#" className="p-2 text-gray-500 hover:text-isaacblue dark:text-gray-400 dark:hover:text-isaacblue transition-colors">
+                <a href="https://www.linkedin.com/in/bokamoso-sebake" target="_blank" rel="noopener noreferrer" className="p-2 text-gray-500 hover:text-isaacblue dark:text-gray-400 dark:hover:text-isaacblue transition-colors">
                   <FiLinkedin size={24} />
                 </a>
               </div>
