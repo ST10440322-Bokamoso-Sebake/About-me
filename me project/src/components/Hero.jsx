@@ -14,30 +14,30 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col justify-center pt-24 pb-14 z-10"
+      className="relative min-h-[100svh] flex flex-col justify-center pt-20 sm:pt-24 pb-10 sm:pb-14 z-10"
     >
-      <div className="container mx-auto px-5 md:px-10 max-w-7xl flex-1 flex items-center">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center w-full">
+      <div className="container mx-auto px-4 sm:px-6 md:px-10 max-w-7xl flex-1 flex items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center w-full">
           {/* Left Editorial Column */}
           <motion.div
-            className="lg:col-span-7 text-left"
+            className="lg:col-span-7 text-left min-w-0"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
             {/* Status Badge */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 border border-[var(--border)] bg-[var(--surface)]/85 backdrop-blur-sm font-mono text-[11px] uppercase tracking-[0.18em] text-isaacblue mb-6">
-              <span className="w-2 h-2 bg-isaacblue animate-pulse" />
-              <span>CLASS OF MAY 2027 · FOCUSED ON DEGREE</span>
+            <div className="inline-flex items-center gap-2 px-2.5 sm:px-3.5 py-1.5 border border-[var(--border)] bg-[var(--surface)]/85 backdrop-blur-sm font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.18em] text-isaacblue mb-5 sm:mb-6 max-w-full">
+              <span className="w-2 h-2 bg-isaacblue animate-pulse shrink-0" />
+              <span className="truncate">CLASS OF MAY 2027 · FOCUSED ON DEGREE</span>
             </div>
 
             {/* Terminal Prompt */}
-            <p className="font-mono text-xs md:text-sm text-[var(--text-secondary)] mb-3 tracking-wide">
+            <p className="font-mono text-xs md:text-sm text-[var(--text-secondary)] mb-2.5 sm:mb-3 tracking-wide">
               boka@studio:~$ <span className="text-isaacblue">whoami</span>
             </p>
 
             {/* Headline */}
-            <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.03] text-[var(--text-primary)] mb-5">
+            <h1 className="text-[clamp(2.1rem,8.5vw,4.5rem)] font-extrabold tracking-tight leading-[1.05] text-[var(--text-primary)] mb-4 sm:mb-5 break-words">
               Hi, I am <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-isaacblue via-purple-400 to-yarnRose">
                 Bokamoso Sebake
@@ -45,11 +45,11 @@ const Hero = () => {
             </h1>
 
             {/* Subtitle */}
-            <p className="font-mono text-sm md:text-base text-[var(--text-secondary)] mb-6 leading-relaxed">
+            <p className="font-mono text-xs sm:text-sm md:text-base text-[var(--text-secondary)] mb-5 sm:mb-6 leading-relaxed">
               {'// '}BSc Computer Science (App Dev) · Full-Stack Developer &amp; Maker
             </p>
 
-            <p className="text-[var(--text-secondary)] text-base md:text-lg max-w-xl mb-8 leading-relaxed bg-[var(--surface)]/65 dark:bg-transparent backdrop-blur-[2px] p-3 lg:p-0 border lg:border-0 border-[var(--border)]">
+            <p className="text-[var(--text-secondary)] text-sm sm:text-base md:text-lg max-w-xl mb-7 sm:mb-8 leading-relaxed bg-[var(--surface)]/70 dark:bg-transparent backdrop-blur-[2px] p-3 lg:p-0 border lg:border-0 border-[var(--border)]">
               Building software, games, and woven craft at the intersection of code and creativity.
               Former Student Head of IT — currently focused on completing my degree in{' '}
               <strong className="text-[var(--text-primary)] font-semibold">May 2027</strong> and
@@ -57,11 +57,11 @@ const Hero = () => {
             </p>
 
             {/* Primary Bracketed Actions */}
-            <div className="flex flex-wrap items-center gap-3 mb-8">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 mb-7 sm:mb-8">
               <button
                 type="button"
                 onClick={() => scrollTo('#projects')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-isaacblue hover:bg-deepRose text-white font-mono text-xs md:text-sm font-semibold tracking-widest transition-all shadow-lg shadow-isaacblue/20"
+                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 bg-isaacblue hover:bg-deepRose text-white font-mono text-xs md:text-sm font-semibold tracking-widest transition-all shadow-lg shadow-isaacblue/20"
               >
                 <span>[ VIEW WORK</span>
                 <FiArrowRight size={15} />
@@ -71,21 +71,21 @@ const Hero = () => {
               <button
                 type="button"
                 onClick={() => scrollTo('#contact')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 border border-[var(--border)] bg-[var(--surface)]/85 hover:border-isaacblue text-[var(--text-primary)] hover:text-isaacblue font-mono text-xs md:text-sm font-semibold tracking-widest transition-all"
+                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 border border-[var(--border)] bg-[var(--surface)]/85 hover:border-isaacblue text-[var(--text-primary)] hover:text-isaacblue font-mono text-xs md:text-sm font-semibold tracking-widest transition-all"
               >
                 [ LET&apos;S CONNECT ]
               </button>
 
               <Link
                 to="/resume"
-                className="inline-flex items-center gap-2 px-5 py-3.5 border border-[var(--border)] bg-[var(--surface)]/85 hover:border-isaacblue text-[var(--text-secondary)] hover:text-isaacblue font-mono text-xs md:text-sm tracking-widest transition-all"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-3.5 border border-[var(--border)] bg-[var(--surface)]/85 hover:border-isaacblue text-[var(--text-secondary)] hover:text-isaacblue font-mono text-xs md:text-sm tracking-widest transition-all"
               >
                 [ PAGE-FLIP RESUME ]
               </Link>
             </div>
 
             {/* Metadata + Social Strip */}
-            <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-[var(--text-secondary)]">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 font-mono text-[11px] sm:text-xs text-[var(--text-secondary)]">
               <span className="px-2.5 py-1 border border-[var(--border)] bg-[var(--surface)]/80">
                 GRADUATION: MAY 2027
               </span>

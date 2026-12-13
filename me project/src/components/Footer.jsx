@@ -9,18 +9,18 @@ const Footer = () => {
 
   return (
     <footer className="relative z-10 border-t border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-sm py-8">
-      <div className="container mx-auto px-5 md:px-10 max-w-7xl flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="container mx-auto px-4 sm:px-6 md:px-10 max-w-7xl flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="text-center md:text-left">
           <div className="flex items-center justify-center md:justify-start gap-2 font-mono text-xs text-isaacblue mb-1">
             <span className="w-2 h-2 bg-isaacblue animate-pulse" />
             <span>SYSTEM ONLINE · CLASS OF MAY 2027</span>
           </div>
-          <p className="font-mono text-xs text-[var(--text-secondary)]">
+          <p className="font-mono text-[11px] sm:text-xs text-[var(--text-secondary)]">
             © {new Date().getFullYear()} Bokamoso Sebake — Computer Science &amp; Craft — end of spool_
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           <Link
             to="/resume"
             className="px-3 h-9 border border-[var(--border)] hover:border-isaacblue hover:text-isaacblue font-mono text-xs flex items-center justify-center transition-colors"

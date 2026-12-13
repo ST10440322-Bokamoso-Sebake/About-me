@@ -54,14 +54,14 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="relative z-10 py-20 scroll-mt-20">
-      <div className="container mx-auto px-5 md:px-10 max-w-5xl">
+    <section id="contact" className="relative z-10 py-14 sm:py-20 scroll-mt-20">
+      <div className="container mx-auto px-4 sm:px-6 md:px-10 max-w-5xl">
         {/* Section Header */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-10 sm:mb-12">
           <p className="font-mono text-xs tracking-[0.25em] uppercase text-isaacblue mb-3">
             / 05 — Contact
           </p>
-          <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)] mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)] mb-4">
             Get In Touch
           </h2>
           <p className="text-[var(--text-secondary)] text-base md:text-lg max-w-2xl mx-auto">
@@ -99,7 +99,7 @@ const Contact = () => {
         </div>
 
         {/* Terminal Message Composer */}
-        <div className="bg-[var(--surface)]/95 backdrop-blur-sm border border-[var(--border)] p-6 md:p-8 mb-8">
+        <div className="bg-[var(--surface)]/95 backdrop-blur-sm border border-[var(--border)] p-4 sm:p-6 md:p-8 mb-6 sm:mb-8">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3 mb-6 font-mono text-xs">
             <span className="text-isaacblue font-semibold">boka@studio:~/compose$ send-note</span>
             <button
@@ -171,7 +171,7 @@ const Contact = () => {
         </div>
 
         {/* Socials Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 min-[380px]:grid-cols-2 sm:grid-cols-4 gap-3">
           {socialLinks.map((social) => {
             const SocialIcon = social.icon;
             return (

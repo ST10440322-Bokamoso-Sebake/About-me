@@ -231,25 +231,25 @@ const Projects = () => {
   };
 
   return (
-    <section id="projects" className="relative z-10 py-20 scroll-mt-20">
-      <div className="container mx-auto px-5 md:px-10 max-w-7xl">
+    <section id="projects" className="relative z-10 py-14 sm:py-20 scroll-mt-20">
+      <div className="container mx-auto px-4 sm:px-6 md:px-10 max-w-7xl">
         {/* Section Header */}
-        <div className="mb-10">
+        <div className="mb-8 sm:mb-10">
           <p className="font-mono text-xs tracking-[0.25em] uppercase text-isaacblue mb-3">
             / 02 — Selected Work
           </p>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">
               Featured Projects
             </h2>
-            <p className="font-mono text-xs text-[var(--text-secondary)]">
+            <p className="font-mono text-[11px] sm:text-xs text-[var(--text-secondary)]">
               SELECT A YARN STITCH PIN OR FLIP PAGES TO EXPLORE
             </p>
           </div>
         </div>
 
         {/* Filter Bar */}
-        <div className="flex flex-wrap gap-2 mb-8">
+        <div className="flex flex-wrap gap-2 mb-6 sm:mb-8">
           {categories.map((cat) => {
             const count =
               cat === 'All'
@@ -261,7 +261,7 @@ const Projects = () => {
                 key={cat}
                 type="button"
                 onClick={() => handleCategoryChange(cat)}
-                className={`font-mono text-xs px-3.5 py-2 border transition-all ${
+                className={`font-mono text-[11px] sm:text-xs px-2.5 sm:px-3.5 py-1.5 sm:py-2 border transition-all ${
                   isActive
                     ? 'bg-isaacblue text-white border-isaacblue'
                     : 'bg-[var(--surface)]/90 text-[var(--text-secondary)] border-[var(--border)] hover:border-isaacblue hover:text-isaacblue'
@@ -274,19 +274,19 @@ const Projects = () => {
         </div>
 
         {/* Two-Column Interactive Layout: Yarn Stitch Map (Left) + 3D Page-Flip Book (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Left: Yarn Stitch Selector */}
-          <div className="lg:col-span-5 bg-[var(--surface)]/90 backdrop-blur-sm border border-[var(--border)] p-5 flex flex-col">
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3 mb-4">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-isaacblue font-semibold">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+          {/* Left: Yarn Stitch Selector (compact scrollable drawer on mobile/tablet so book stays close) */}
+          <div className="lg:col-span-5 bg-[var(--surface)]/90 backdrop-blur-sm border border-[var(--border)] p-4 sm:p-5 flex flex-col">
+            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3 mb-3 sm:mb-4">
+              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-isaacblue font-semibold">
                 YARN SKEIN // PATTERN INDEX
               </span>
-              <span className="font-mono text-[11px] text-[var(--text-secondary)]">
+              <span className="font-mono text-[10px] sm:text-[11px] text-[var(--text-secondary)]">
                 {String(filtered.length).padStart(2, '0')} PINS
               </span>
             </div>
 
-            <div className="relative flex-1 space-y-2">
+            <div className="relative flex-1 space-y-2 max-h-[240px] sm:max-h-[290px] lg:max-h-none overflow-y-auto pr-1">
               {/* Vertical unraveled yarn line connecting stitch pins */}
               <div
                 aria-hidden="true"
@@ -351,7 +351,7 @@ const Projects = () => {
                   initial="enter"
                   animate="center"
                   exit="exit"
-                  className="book-page relative flex-1 bg-[var(--surface)] border border-[var(--border)] shadow-xl p-6 md:p-8 flex flex-col justify-between overflow-hidden"
+                  className="book-page relative flex-1 bg-[var(--surface)] border border-[var(--border)] shadow-xl p-4 sm:p-6 md:p-8 flex flex-col justify-between overflow-hidden"
                 >
                   {/* Spine Binding Shadow */}
                   <div

@@ -40,8 +40,8 @@ const PageTurnSection = ({ children, pageNumber, label, className = '' }) => {
         />
 
         {pageNumber && (
-          <div className="container mx-auto px-6 md:px-12 max-w-7xl pt-6">
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-secondary)]">
+          <div className="container mx-auto px-4 sm:px-6 md:px-10 max-w-7xl pt-6">
+            <div className="flex items-center justify-between border-b border-[var(--border)] pb-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[var(--text-secondary)]">
               <span>{label}</span>
               <span>FOLIO // {pageNumber}</span>
             </div>

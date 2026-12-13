@@ -141,27 +141,27 @@ const Journey = () => {
   const activeCommit = commits.find((c) => c.hash === selectedHash) || commits[0];
 
   return (
-    <section id="journey" className="relative z-10 py-20 scroll-mt-20">
-      <div className="container mx-auto px-5 md:px-10 max-w-7xl">
+    <section id="journey" className="relative z-10 py-14 sm:py-20 scroll-mt-20">
+      <div className="container mx-auto px-4 sm:px-6 md:px-10 max-w-7xl">
         {/* Section Header */}
-        <div className="mb-12">
+        <div className="mb-10 sm:mb-12">
           <p className="font-mono text-xs tracking-[0.25em] uppercase text-isaacblue mb-3">
             / 03 — Career &amp; Academic Log
           </p>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">
               Journey &amp; Experience
             </h2>
-            <p className="font-mono text-xs text-[var(--text-secondary)]">
+            <p className="font-mono text-[11px] sm:text-xs text-[var(--text-secondary)]">
               git log --graph --all · {commits.length} COMMITS
             </p>
           </div>
         </div>
 
         {/* Git Log Two-Column Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 mb-12 sm:mb-14">
           {/* Left: Commit Graph */}
-          <div className="lg:col-span-6 bg-[var(--surface)]/95 backdrop-blur-sm border border-[var(--border)] p-5">
+          <div className="lg:col-span-6 bg-[var(--surface)]/95 backdrop-blur-sm border border-[var(--border)] p-4 sm:p-5">
             <div className="flex items-center justify-between border-b border-[var(--border)] pb-3 mb-4 font-mono text-xs">
               <span className="flex items-center gap-2 text-isaacblue font-semibold">
                 <FiGitBranch size={14} /> HEAD -&gt; class-of-may-2027

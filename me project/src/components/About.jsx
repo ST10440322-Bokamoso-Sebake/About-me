@@ -27,14 +27,14 @@ const rightPins = [
 
 const About = () => {
   return (
-    <section id="about" className="relative z-10 py-20 scroll-mt-20">
-      <div className="container mx-auto px-5 md:px-10 max-w-7xl">
+    <section id="about" className="relative z-10 py-14 sm:py-20 scroll-mt-20">
+      <div className="container mx-auto px-4 sm:px-6 md:px-10 max-w-7xl">
         {/* Section Header */}
-        <div className="mb-10">
+        <div className="mb-8 sm:mb-10">
           <p className="font-mono text-xs tracking-[0.25em] uppercase text-isaacblue mb-3">
             / 04 — About
           </p>
-          <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">
             Creator Datasheet
           </h2>
         </div>
@@ -42,16 +42,16 @@ const About = () => {
         {/* Datasheet Card (BS-27) */}
         <div className="bg-[var(--surface)]/95 backdrop-blur-sm border border-[var(--border)] shadow-xl">
           {/* Top Datasheet Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-[var(--border)] bg-[var(--background)]/70 font-mono text-xs">
-            <div className="flex items-center gap-3">
-              <span className="px-2.5 py-1 bg-isaacblue text-white font-bold tracking-wider">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[var(--border)] bg-[var(--background)]/70 font-mono text-[11px] sm:text-xs">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <span className="px-2 sm:px-2.5 py-1 bg-isaacblue text-white font-bold tracking-wider">
                 BS-27
               </span>
               <span className="text-[var(--text-secondary)]">DATASHEET · REV 2026.12</span>
             </div>
             <div className="flex items-center gap-4">
               <span className="inline-flex items-center gap-1.5 text-isaacblue font-semibold">
-                <span className="w-2 h-2 bg-isaacblue animate-pulse" />
+                <span className="w-2 h-2 bg-isaacblue animate-pulse shrink-0" />
                 STATUS: CLASS OF MAY 2027
               </span>
               <span className="hidden sm:inline text-[var(--text-secondary)]">MIDRAND, ZA</span>
@@ -59,7 +59,7 @@ const About = () => {
           </div>
 
           {/* Datasheet Body */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 md:p-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 p-4 sm:p-6 md:p-8">
             {/* Left Column: Description, Features, Operating Table */}
             <div className="lg:col-span-7 space-y-8">
               <div>
@@ -133,6 +133,9 @@ const About = () => {
                           </td>
                           <td className="py-2.5 px-3 font-semibold text-[var(--text-primary)]">
                             {row.value}
+                            <span className="block sm:hidden font-mono text-[10px] font-normal text-[var(--text-secondary)] mt-0.5">
+                              {row.notes}
+                            </span>
                           </td>
                           <td className="py-2.5 px-3 font-mono text-xs text-[var(--text-secondary)] hidden sm:table-cell">
                             {row.notes}
@@ -163,18 +166,18 @@ const About = () => {
               </div>
 
               {/* 8-Pin Stitch / IC Configuration */}
-              <div className="border border-[var(--border)] bg-[var(--background)]/60 p-5">
+              <div className="border border-[var(--border)] bg-[var(--background)]/60 p-4 sm:p-5 overflow-x-auto">
                 <p className="font-mono text-[10px] tracking-widest text-[var(--text-secondary)] text-center mb-4">
                   FIG. 2 · CREATIVE-TECH PINOUT (TOP VIEW)
                 </p>
 
-                <div className="grid grid-cols-12 items-center gap-2">
+                <div className="grid grid-cols-12 items-center gap-1.5 sm:gap-2 min-w-[260px]">
                   {/* IN Pins */}
-                  <div className="col-span-4 space-y-2.5">
+                  <div className="col-span-4 space-y-2 sm:space-y-2.5 min-w-0">
                     {leftPins.map((pin) => (
-                      <div key={pin.num} className="flex items-center justify-end gap-1.5 font-mono text-[10px]">
+                      <div key={pin.num} className="flex items-center justify-end gap-1 sm:gap-1.5 font-mono text-[9px] sm:text-[10px]">
                         <span className="text-[var(--text-secondary)] truncate">{pin.label}</span>
-                        <span className="px-1.5 py-0.5 border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)]">
+                        <span className="px-1 sm:px-1.5 py-0.5 border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] shrink-0">
                           {pin.num}
                         </span>
                       </div>
@@ -182,22 +185,22 @@ const About = () => {
                   </div>
 
                   {/* Center Chip Body */}
-                  <div className="col-span-4 bg-[#140E24] dark:bg-black border border-isaacblue/60 text-white py-8 px-2 text-center flex flex-col items-center justify-center relative">
-                    <div className="w-3 h-3 rounded-full border border-isaacblue/60 mb-2" />
-                    <span className="font-mono text-xs font-bold tracking-widest text-lavender">
+                  <div className="col-span-4 bg-[#140E24] dark:bg-black border border-isaacblue/60 text-white py-6 sm:py-8 px-1.5 sm:px-2 text-center flex flex-col items-center justify-center relative">
+                    <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full border border-isaacblue/60 mb-2" />
+                    <span className="font-mono text-[11px] sm:text-xs font-bold tracking-widest text-lavender">
                       BS-27
                     </span>
-                    <span className="font-mono text-[9px] text-gray-400 mt-1">
+                    <span className="font-mono text-[8px] sm:text-[9px] text-gray-400 mt-1">
                       MAY 2027
                     </span>
                   </div>
 
                   {/* OUT Pins */}
-                  <div className="col-span-4 space-y-2.5">
+                  <div className="col-span-4 space-y-2 sm:space-y-2.5 min-w-0">
                     {rightPins.map((pin) => (
-                      <div key={pin.num} className="flex items-center justify-start gap-1.5 font-mono text-[10px]">
+                      <div key={pin.num} className="flex items-center justify-start gap-1 sm:gap-1.5 font-mono text-[9px] sm:text-[10px]">
                         <span
-                          className={`px-1.5 py-0.5 border ${
+                          className={`px-1 sm:px-1.5 py-0.5 border shrink-0 ${
                             pin.highlight
                               ? 'border-isaacblue bg-isaacblue text-white'
                               : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)]'

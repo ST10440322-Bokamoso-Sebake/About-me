@@ -78,15 +78,15 @@ const Header = ({ theme, toggleTheme }) => {
           : 'bg-[#FAF7F2]/70 dark:bg-[#090610]/70 backdrop-blur-sm border-transparent py-4'
       }`}
     >
-      <div className="container mx-auto px-5 md:px-10 flex justify-between items-center max-w-7xl">
+      <div className="container mx-auto px-3 sm:px-6 md:px-10 flex justify-between items-center max-w-7xl gap-2">
         {/* Brand Terminal Tag */}
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, '#home')}
-          className="font-mono text-sm md:text-base font-bold tracking-wider flex items-center gap-2 text-[var(--text-primary)] hover:text-isaacblue transition-colors"
+          className="font-mono text-[11px] min-[375px]:text-xs sm:text-sm md:text-base font-bold tracking-wider flex items-center gap-1.5 sm:gap-2 text-[var(--text-primary)] hover:text-isaacblue transition-colors whitespace-nowrap shrink-0"
         >
           <span>[ BOKAMOSO.SEBAKE ]</span>
-          <span className="inline-block w-2.5 h-5 bg-isaacblue animate-cursor" aria-hidden="true" />
+          <span className="inline-block w-2 sm:w-2.5 h-4 sm:h-5 bg-isaacblue animate-cursor" aria-hidden="true" />
         </a>
 
         {/* Desktop Nav */}
@@ -185,8 +185,8 @@ const Header = ({ theme, toggleTheme }) => {
 
       {/* Mobile Dropdown Drawer (sharp editorial style) */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden border-t border-[var(--border)] bg-[#FAF7F2]/95 dark:bg-[#090610]/95 backdrop-blur-md">
-          <nav className="container mx-auto px-5 py-4 flex flex-col gap-2" aria-label="Mobile navigation">
+        <div className="lg:hidden border-t border-[var(--border)] bg-[#FAF7F2]/95 dark:bg-[#090610]/95 backdrop-blur-md max-h-[calc(100dvh-60px)] overflow-y-auto">
+          <nav className="container mx-auto px-4 sm:px-5 py-4 flex flex-col gap-2" aria-label="Mobile navigation">
             {navItems.map((item) => {
               const isActive = activeSection === item.href;
               return (

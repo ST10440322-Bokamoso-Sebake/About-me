@@ -482,16 +482,16 @@ const InteractiveResume = () => {
   const closeSection = useCallback(() => setActiveSection(null), []);
 
   return (
-    <div className="relative w-full h-screen overflow-hidden select-none" style={{ fontFamily: 'Quicksand, Inter, sans-serif' }}>
+    <div className="relative w-full h-[100dvh] overflow-hidden select-none" style={{ fontFamily: 'Quicksand, Inter, sans-serif' }}>
 
       {/* ── Canvas Background ── */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" style={{ zIndex: 0 }} />
 
       {/* ── Top Navigation Bar ── */}
-      <div className="absolute top-0 left-0 right-0 z-50 flex justify-between items-center px-6 py-4">
+      <div className="absolute top-0 left-0 right-0 z-50 flex justify-between items-center px-3 sm:px-6 py-3 sm:py-4 gap-2">
         <Link to="/"
-          className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-purple-300 hover:text-white border border-purple-500/30 hover:border-purple-400 bg-black/30 backdrop-blur-md transition-all hover:bg-purple-500/10">
-          <FiArrowLeft size={16} /> Back to Portfolio
+          className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-purple-300 hover:text-white border border-purple-500/30 hover:border-purple-400 bg-black/30 backdrop-blur-md transition-all hover:bg-purple-500/10 whitespace-nowrap">
+          <FiArrowLeft size={15} /> Back to Portfolio
         </Link>
 
         {/* CV Download */}
@@ -499,9 +499,9 @@ const InteractiveResume = () => {
           <button
             onClick={() => setCvDropdownOpen(!cvDropdownOpen)}
             onBlur={() => setTimeout(() => setCvDropdownOpen(false), 150)}
-            className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-white border border-purple-400/50 bg-black/30 backdrop-blur-md hover:bg-purple-500/20 hover:border-purple-400 transition-all"
+            className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white border border-purple-400/50 bg-black/30 backdrop-blur-md hover:bg-purple-500/20 hover:border-purple-400 transition-all whitespace-nowrap"
           >
-            <FiDownload size={15} /> Download CV
+            <FiDownload size={14} /> Download CV
           </button>
           <AnimatePresence>
             {cvDropdownOpen && (
@@ -539,12 +539,12 @@ const InteractiveResume = () => {
           >
             {/* Decorative ring */}
             <motion.div
-              className="absolute w-80 h-80 rounded-full border border-purple-500/15"
+              className="absolute w-56 h-56 sm:w-80 sm:h-80 rounded-full border border-purple-500/15"
               animate={{ rotate: 360, scale: [1, 1.05, 1] }}
               transition={{ rotate: { duration: 20, repeat: Infinity, ease: 'linear' }, scale: { duration: 4, repeat: Infinity } }}
             />
             <motion.div
-              className="absolute w-64 h-64 rounded-full border border-purple-500/10"
+              className="absolute w-44 h-44 sm:w-64 sm:h-64 rounded-full border border-purple-500/10"
               animate={{ rotate: -360 }}
               transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
             />
@@ -555,20 +555,20 @@ const InteractiveResume = () => {
               transition={{ delay: 0.3, duration: 0.8 }}
               className="relative z-10"
             >
-              <div className="text-xs font-semibold tracking-[0.4em] text-purple-400/70 uppercase mb-6">
+              <div className="text-[11px] sm:text-xs font-semibold tracking-[0.28em] sm:tracking-[0.4em] text-purple-400/70 uppercase mb-5 sm:mb-6">
                 ✦ Interactive Resume ✦
               </div>
 
-              <h1 className="text-5xl md:text-7xl font-bold text-white leading-tight mb-3"
+              <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-white leading-tight mb-2 sm:mb-3"
                 style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 60px rgba(233,30,140,0.3)' }}>
                 Bokamoso
               </h1>
-              <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-8"
+              <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold leading-tight mb-6 sm:mb-8"
                 style={{ fontFamily: 'Playfair Display, serif', background: 'linear-gradient(135deg, #FF6B9D, #C084FC)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
                 Sebake
               </h1>
 
-              <p className="text-gray-400 text-lg mb-12 max-w-md mx-auto leading-relaxed">
+              <p className="text-gray-400 text-sm sm:text-lg mb-8 sm:mb-12 max-w-md mx-auto leading-relaxed">
                 Computer Science Student · Class of May 2027 · Developer
               </p>
 

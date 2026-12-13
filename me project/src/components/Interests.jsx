@@ -44,8 +44,8 @@ const personalFacts = [
 
 const Interests = () => {
   return (
-    <section id="interests" className="relative z-10 py-16 scroll-mt-20">
-      <div className="container mx-auto px-5 md:px-10 max-w-7xl">
+    <section id="interests" className="relative z-10 py-12 sm:py-16 scroll-mt-20">
+      <div className="container mx-auto px-4 sm:px-6 md:px-10 max-w-7xl">
         <div className="flex items-center gap-3 mb-8">
           <span className="font-mono text-xs uppercase tracking-[0.22em] text-isaacblue font-semibold">
             {'// '}Beyond Code — Interests &amp; Hobbies
