@@ -115,20 +115,15 @@ const Hero = () => {
             </div>
           </motion.div>
 
-          {/* Right Column — Framing Reticle for the Live Unraveling Yarn Ball Canvas */}
+          {/* Right Column — Open Canvas Stage for the Tangle-to-Thread Illustration */}
           <motion.div
-            className="lg:col-span-5 hidden lg:flex flex-col items-center justify-center relative min-h-[420px] pointer-events-none select-none"
+            className="lg:col-span-5 hidden lg:flex flex-col items-end justify-end relative min-h-[440px] pointer-events-none select-none"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.35, duration: 0.8 }}
           >
-            <div className="relative w-80 h-80 border border-dashed border-isaacblue/25 rounded-full flex items-center justify-center">
-              <div className="absolute -top-3 px-2 bg-[var(--background)] font-mono text-[10px] tracking-[0.22em] text-isaacblue">
-                SKEIN // YARN.CORE
-              </div>
-              <div className="absolute -bottom-3 px-2 bg-[var(--background)] font-mono text-[10px] tracking-[0.22em] text-[var(--text-secondary)]">
-                SCROLL TO UNRAVEL
-              </div>
+            <div className="px-3 py-1.5 border border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-sm font-mono text-[10px] tracking-[0.22em] text-[var(--text-secondary)]">
+              FIG. 00 // SCROLL TO UNTANGLE
             </div>
           </motion.div>
         </div>
