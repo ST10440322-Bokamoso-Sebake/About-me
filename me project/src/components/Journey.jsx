@@ -1,290 +1,329 @@
 import React, { useState } from 'react';
-import { FiBook, FiCode, FiHeart, FiZap, FiAward, FiBriefcase, FiUsers, FiStar, FiTrendingUp, FiCpu, FiMusic } from 'react-icons/fi';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FiGitCommit, FiGitBranch, FiCpu, FiCode, FiMusic, FiBriefcase, FiHeart, FiAward } from 'react-icons/fi';
+
+const commits = [
+  {
+    hash: '27may27',
+    branch: 'HEAD -> class-of-may-2027',
+    period: 'Present – May 2027',
+    title: 'Road to Graduation — BSc Computer Science',
+    org: 'Emeris University',
+    status: 'ACTIVE',
+    branchColor: '#7C3AED',
+    file: 'degree-progress.md',
+    bullets: [
+      'Pursuing Bachelor of Computer Science in Application Development (graduating May 2027)',
+      'Intentionally focused on academic excellence and personal software & craft projects',
+      'Not actively searching for work while finishing final degree milestones',
+      'Building full-stack, mobile, and game projects at a sustainable creative pace',
+    ],
+    tags: ['BSc Computer Science', 'May 2027', 'Application Development'],
+  },
+  {
+    hash: 'f402a19',
+    branch: 'former-head-of-it',
+    period: '2024 – 2026 (Term Completed)',
+    title: 'Student Head of IT (Former)',
+    org: 'Emeris University',
+    status: 'COMPLETED',
+    branchColor: '#D97706',
+    file: 'leadership-term.md',
+    bullets: [
+      'Previously served as elected Student Head of IT in Computer Science',
+      'Led student-driven technology initiatives, hackathons, and coding workshops',
+      'Mentored peers in programming, web development, and problem-solving',
+      'Concluded tenure cleanly to focus on final-year studies toward May 2027 graduation',
+    ],
+    tags: ['Former Student Head of IT', 'Peer Mentorship', 'Workshops'],
+  },
+  {
+    hash: '9c81e04',
+    branch: 'patch-up-sa',
+    period: '2026 – Present',
+    title: 'Project Lead — Digital Platform Alternatives',
+    org: 'Patch-Up SA',
+    status: 'COLLABORATION',
+    branchColor: '#A855F7',
+    file: 'sprint-delivery.md',
+    bullets: [
+      'Spearheaded agile sprint cycles to design and prototype digital platform alternatives',
+      'Collaborated on a volunteer donation portal and Graduate Development Programme tracker',
+      'Aligned technical architecture with real stakeholder and NGO workflows',
+    ],
+    tags: ['Agile Sprints', 'Prototyping', 'Architecture'],
+  },
+  {
+    hash: '7b33d12',
+    branch: 'bym-studio',
+    period: '2024 – Present',
+    title: "Founder & Developer — Boka's Yarn Market & Client Builds",
+    org: "Boka's Yarn Market · Imela Projects",
+    status: 'CREATIVE + WEB',
+    branchColor: '#E879F9',
+    file: 'independent-builds.md',
+    bullets: [
+      'Established independent slow-fashion crochet brand with custom digital product catalog',
+      'Built production web platforms including Imela Projects (React, Vercel) and BokaMarket',
+      'Blended product photography, storefront UX, and full-stack implementation',
+    ],
+    tags: ['React', 'Next.js', 'ASP.NET / Blazor', 'Crochet'],
+  },
+  {
+    hash: '5e19b88',
+    branch: 'gameforge',
+    period: '2024 – Present',
+    title: 'Game Developer & EMCCA Voice Leader',
+    org: 'Fusion Studio GameForge · EMCCA Voice',
+    status: 'ARTS + GAMES',
+    branchColor: '#C084FC',
+    file: 'collision-point.md',
+    bullets: [
+      'Co-developed Collision Point, a 3D procedural deep-space runner in Godot 4.6',
+      'Implemented adaptive difficulty and GDScript gameplay mechanics via Git collaboration',
+      'Performed and led vocal section rehearsals as an EMCCA Voice ensemble member',
+    ],
+    tags: ['Godot 4.6', 'GDScript', 'EMCCA Voice'],
+  },
+  {
+    hash: '1a00c01',
+    branch: 'origin',
+    period: '2019 – 2023',
+    title: 'Crochet Origins & University Enrollment',
+    org: 'Self-Taught Craft · Emeris University',
+    status: 'ORIGIN',
+    branchColor: '#9CA3AF',
+    file: 'foundations.md',
+    bullets: [
+      'Started crochet in 2019 — developing patience, pattern logic, and tactile precision',
+      'Self-taught early programming concepts from 2020–2022 across web and storytelling',
+      'Enrolled in Computer Science at Emeris University in 2023',
+    ],
+    tags: ['Crochet (2019)', 'Self-Taught Code', 'Emeris 2023'],
+  },
+];
+
+const organizations = [
+  {
+    name: 'Emeris University',
+    role: 'BSc Computer Science (May 2027) · Former Student Head of IT',
+    icon: FiCpu,
+  },
+  {
+    name: 'Fusion Studio GameForge',
+    role: 'Game Developer — Collision Point',
+    icon: FiCode,
+  },
+  {
+    name: 'EMCCA Voice Ensemble',
+    role: 'Voice Member & Section Leader',
+    icon: FiMusic,
+  },
+  {
+    name: 'Patch-Up SA',
+    role: 'Project Lead — Digital Platform Alternatives',
+    icon: FiBriefcase,
+  },
+  {
+    name: "Boka's Yarn Market",
+    role: 'Founder & Creative Director',
+    icon: FiHeart,
+  },
+  {
+    name: 'Imela Projects',
+    role: 'Web Developer — Electrical Solutions Platform',
+    icon: FiAward,
+  },
+];
 
 const Journey = () => {
-  const [activeItem, setActiveItem] = useState(null);
-
-  const milestones = [
-    {
-      year: '2019',
-      title: 'A Creative Beginning',
-      description: 'Discovered a passion for handmade crafts through crochet — building patience, precision, and an eye for detail that would later translate beautifully into software design.',
-      icon: <FiHeart size={22} />,
-      gradient: 'from-fuchsia-500 to-purple-600',
-      glow: 'shadow-fuchsia-500/40',
-      badge: 'Creative',
-      highlight: '#f43f5e'
-    },
-    {
-      year: '2020–2022',
-      title: 'Growth & Exploration',
-      description: 'Explored the intersection of technology and creativity. Began self-teaching programming concepts and built early projects while deepening interests in music, art, and storytelling.',
-      icon: <FiTrendingUp size={22} />,
-      gradient: 'from-violet-500 to-purple-600',
-      glow: 'shadow-violet-500/40',
-      badge: 'Discovery',
-      highlight: '#8b5cf6'
-    },
-    {
-      year: '2023',
-      title: 'Academic Journey Begins',
-      description: 'Enrolled in Computer Science at Emeris University. Hit the ground running — from data structures to first game builds, every lecture fueled the fire.',
-      icon: <FiBook size={22} />,
-      gradient: 'from-purple-400 to-fuchsia-500',
-      glow: 'shadow-purple-500/40',
-      badge: 'Academia',
-      highlight: '#ec4899'
-    },
-    {
-      year: '2024',
-      title: 'Leadership & Real-World Impact',
-      description: 'Became Student Head of IT at Emeris. Led tech-driven student initiatives, mentored peers, and stepped into roles that merged technical skill with people leadership.',
-      icon: <FiUsers size={22} />,
-      gradient: 'from-violet-500 to-purple-500',
-      glow: 'shadow-violet-500/40',
-      badge: 'Leadership',
-      highlight: '#d946ef'
-    },
-    {
-      year: '2024',
-      title: 'First Professional Contracts',
-      description: 'Delivered real-world freelance and organizational projects — from business websites to full-stack platforms. Each project sharpened skills and built genuine professional experience.',
-      icon: <FiBriefcase size={22} />,
-      gradient: 'from-purple-400 to-purple-500',
-      glow: 'shadow-purple-500/40',
-      badge: 'Professional',
-      highlight: '#c084fc'
-    },
-    {
-      year: 'Present',
-      title: 'Building, Shipping & Growing',
-      description: 'Continuously shipping projects across game dev, e-commerce, and electrical solutions. Balancing freelance work, studies, voice leadership, and crafting a path entirely my own.',
-      icon: <FiZap size={22} />,
-      gradient: 'from-isaacblue to-lavender',
-      glow: 'shadow-purple-500/40',
-      badge: 'Now',
-      highlight: '#E91E8C'
-    }
-  ];
-
-  const organizations = [
-    {
-      name: 'Emeris University',
-      role: 'Student Head of IT & Computer Science Student',
-      icon: <FiCpu size={20} />,
-      color: 'from-purple-500/20 to-purple-600/10 border-purple-500/30',
-      iconColor: 'text-purple-400'
-    },
-    {
-      name: 'Fusion Studio GameForge',
-      role: 'Game Developer — Collision Point',
-      icon: <FiCode size={20} />,
-      color: 'from-purple-500/20 to-purple-600/10 border-purple-500/30',
-      iconColor: 'text-purple-400'
-    },
-    {
-      name: 'EMCCA Voice Ensemble',
-      role: 'Voice Member & Leader',
-      icon: <FiMusic size={20} />,
-      color: 'from-fuchsia-500/20 to-fuchsia-600/10 border-fuchsia-500/30',
-      iconColor: 'text-fuchsia-400'
-    },
-    {
-      name: 'Freelance & Contracting',
-      role: 'Full-Stack Developer & UI Designer',
-      icon: <FiBriefcase size={20} />,
-      color: 'from-violet-500/20 to-violet-600/10 border-violet-500/30',
-      iconColor: 'text-violet-400'
-    },
-    {
-      name: "Boka's Yarn Market",
-      role: 'Founder & Creative Director',
-      icon: <FiHeart size={20} />,
-      color: 'from-purple-500/20 to-purple-600/10 border-purple-500/30',
-      iconColor: 'text-purple-400'
-    },
-    {
-      name: 'Imela Projects',
-      role: 'Web Developer — Electrical Solutions Platform',
-      icon: <FiAward size={20} />,
-      color: 'from-purple-500/20 to-purple-600/10 border-purple-500/30',
-      iconColor: 'text-purple-400'
-    }
-  ];
+  const [selectedHash, setSelectedHash] = useState(commits[0].hash);
+  const activeCommit = commits.find((c) => c.hash === selectedHash) || commits[0];
 
   return (
-    <section id="journey" className="py-24 bg-white dark:bg-black overflow-hidden relative scroll-mt-20">
-      {/* Decorative background elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-5 dark:opacity-10 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-5 dark:opacity-10 pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-isaacblue rounded-full mix-blend-multiply filter blur-3xl opacity-5 dark:opacity-10 pointer-events-none" />
-
-      <div className="container mx-auto px-6 md:px-12 max-w-6xl relative z-10">
-        
+    <section id="journey" className="relative z-10 py-20 scroll-mt-20">
+      <div className="container mx-auto px-5 md:px-10 max-w-7xl">
         {/* Section Header */}
-        <motion.div
-          className="text-center mb-20"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.7 }}
-        >
-          <motion.div
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-50 dark:bg-purple-900/20 text-isaacblue font-medium text-sm mb-6 border border-purple-100 dark:border-purple-800/50"
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1, duration: 0.5 }}
-          >
-            <FiStar size={14} />
-            My Story
-          </motion.div>
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white tracking-tight mb-4">
-            The{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-isaacblue via-purple-500 to-purple-400">
-              Journey
-            </span>
-          </h2>
-          <p className="text-gray-500 dark:text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
-            Every milestone shaped who I am — from creative sparks to professional contracts,
-            this is the path I've walked and continue to build.
+        <div className="mb-12">
+          <p className="font-mono text-xs tracking-[0.25em] uppercase text-isaacblue mb-3">
+            / 03 — Career &amp; Academic Log
           </p>
-        </motion.div>
-
-        {/* Timeline */}
-        <div className="relative mb-24">
-          {/* Center line (desktop) */}
-          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-purple-200 dark:via-purple-900 to-transparent transform -translate-x-1/2" />
-
-          <div className="space-y-8">
-            {milestones.map((item, index) => (
-              <motion.div
-                key={index}
-                className={`relative flex flex-col md:flex-row items-center gap-0 md:gap-8 ${
-                  index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
-                }`}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-              >
-                {/* Card */}
-                <div className={`w-full md:w-5/12 ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
-                  <motion.div
-                    className={`relative bg-white dark:bg-gray-950 border border-gray-100 dark:border-gray-800 rounded-2xl p-6 shadow-sm cursor-pointer group transition-all duration-300 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-xl ${activeItem === index ? 'border-gray-300 dark:border-gray-600 shadow-xl' : ''}`}
-                    onClick={() => setActiveItem(activeItem === index ? null : index)}
-                    whileHover={{ y: -4 }}
-                  >
-                    {/* Gradient accent bar */}
-                    <div className={`absolute top-0 ${index % 2 === 0 ? 'right-0' : 'left-0'} w-1 h-full rounded-full bg-gradient-to-b ${item.gradient} opacity-80`} />
-
-                    <div className={`flex items-start gap-4 ${index % 2 === 0 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
-                      <div className={`flex-shrink-0 w-10 h-10 rounded-xl bg-gradient-to-br ${item.gradient} text-white flex items-center justify-center shadow-lg ${item.glow}`}>
-                        {item.icon}
-                      </div>
-                      <div className={`flex-1 ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
-                        <div className={`flex items-center gap-2 mb-2 ${index % 2 === 0 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
-                          <span className={`inline-block px-2.5 py-0.5 text-xs font-bold rounded-full text-white bg-gradient-to-r ${item.gradient}`}>
-                            {item.badge}
-                          </span>
-                          <span className="text-xs font-semibold text-gray-400 dark:text-gray-500 tracking-wider">
-                            {item.year}
-                          </span>
-                        </div>
-                        <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-isaacblue transition-colors">
-                          {item.title}
-                        </h3>
-                        <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-                          {item.description}
-                        </p>
-                      </div>
-                    </div>
-                  </motion.div>
-                </div>
-
-                {/* Center dot */}
-                <div className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 w-5 h-5 rounded-full items-center justify-center z-10">
-                  <motion.div
-                    className={`w-4 h-4 rounded-full bg-gradient-to-br ${item.gradient} shadow-lg ${item.glow}`}
-                    whileInView={{ scale: [0, 1.3, 1] }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 + 0.3, duration: 0.5 }}
-                  />
-                </div>
-
-                {/* Spacer for the other side */}
-                <div className="hidden md:block w-5/12" />
-              </motion.div>
-            ))}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">
+              Journey &amp; Experience
+            </h2>
+            <p className="font-mono text-xs text-[var(--text-secondary)]">
+              git log --graph --all · {commits.length} COMMITS
+            </p>
           </div>
         </div>
 
-        {/* Organizations / Affiliations Section */}
-        <motion.div
-          className="mb-20"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7 }}
-        >
-          <div className="text-center mb-10">
-            <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-3">
-              Organizations & Roles
-            </h3>
-            <p className="text-gray-500 dark:text-gray-400">
-              Every team and organization where I've made an impact
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {organizations.map((org, index) => (
-              <motion.div
-                key={index}
-                className={`relative p-5 rounded-2xl bg-gradient-to-br ${org.color} border backdrop-blur-sm group hover:scale-[1.02] transition-all duration-300 cursor-default`}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
-              >
-                <div className={`w-10 h-10 rounded-xl bg-gray-100 dark:bg-gray-900/60 flex items-center justify-center mb-4 ${org.iconColor} group-hover:scale-110 transition-transform`}>
-                  {org.icon}
-                </div>
-                <h4 className="text-sm font-bold text-gray-900 dark:text-white mb-1">{org.name}</h4>
-                <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">{org.role}</p>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+        {/* Git Log Two-Column Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-14">
+          {/* Left: Commit Graph */}
+          <div className="lg:col-span-6 bg-[var(--surface)]/95 backdrop-blur-sm border border-[var(--border)] p-5">
+            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3 mb-4 font-mono text-xs">
+              <span className="flex items-center gap-2 text-isaacblue font-semibold">
+                <FiGitBranch size={14} /> HEAD -&gt; class-of-may-2027
+              </span>
+              <span className="text-[var(--text-secondary)]">DEC 2026</span>
+            </div>
 
-        {/* Quote Block */}
-        <motion.div
-          className="relative"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-        >
-          <div className="relative bg-gradient-to-br from-isaacblue/5 via-purple-500/5 to-purple-400/5 dark:from-isaacblue/10 dark:via-purple-500/10 dark:to-purple-400/10 border border-purple-100 dark:border-purple-900/50 rounded-3xl p-10 md:p-14 text-center overflow-hidden">
-            {/* Decorative large quote mark */}
-            <div className="absolute top-4 left-6 text-8xl text-isaacblue/10 dark:text-isaacblue/20 font-serif leading-none select-none pointer-events-none">
-              "
-            </div>
-            <div className="absolute bottom-4 right-6 text-8xl text-isaacblue/10 dark:text-isaacblue/20 font-serif leading-none select-none pointer-events-none rotate-180">
-              "
-            </div>
-            
-            <blockquote className="relative z-10 text-xl md:text-2xl font-medium text-gray-800 dark:text-gray-100 mb-6 italic leading-relaxed max-w-3xl mx-auto">
-              Every step in my journey has taught me something valuable. I believe that personal growth
-              comes from embracing all experiences — both successes and challenges — and using them to
-              become a better version of myself.
-            </blockquote>
-            <div className="flex items-center justify-center gap-3">
-              <div className="h-px w-12 bg-gradient-to-r from-transparent to-isaacblue" />
-              <p className="text-isaacblue font-bold tracking-wide">Bokamoso Sebake</p>
-              <div className="h-px w-12 bg-gradient-to-l from-transparent to-isaacblue" />
+            <div className="relative space-y-2">
+              <div
+                aria-hidden="true"
+                className="absolute left-[13px] top-4 bottom-4 w-[2px] bg-[var(--border)]"
+              />
+
+              {commits.map((c) => {
+                const isActive = c.hash === selectedHash;
+                return (
+                  <button
+                    key={c.hash}
+                    type="button"
+                    onClick={() => setSelectedHash(c.hash)}
+                    className={`relative w-full text-left pl-10 pr-3 py-3 border transition-all ${
+                      isActive
+                        ? 'border-isaacblue bg-isaacblue/10'
+                        : 'border-transparent hover:border-[var(--border)] hover:bg-[var(--background)]/60'
+                    }`}
+                  >
+                    <span
+                      className="absolute left-1.5 top-4 w-4 h-4 rounded-full border-2 flex items-center justify-center bg-[var(--surface)]"
+                      style={{ borderColor: c.branchColor }}
+                    >
+                      {isActive && (
+                        <span
+                          className="w-2 h-2 rounded-full"
+                          style={{ backgroundColor: c.branchColor }}
+                        />
+                      )}
+                    </span>
+
+                    <div className="flex flex-wrap items-center gap-2 mb-1 font-mono text-[11px]">
+                      <span className="text-isaacblue font-bold">{c.hash}</span>
+                      <span
+                        className="px-1.5 py-0.5 text-[10px] border"
+                        style={{
+                          color: c.branchColor,
+                          borderColor: `${c.branchColor}55`,
+                        }}
+                      >
+                        {c.branch}
+                      </span>
+                      <span className="text-[var(--text-secondary)] ml-auto">{c.period}</span>
+                    </div>
+
+                    <p className="font-semibold text-sm text-[var(--text-primary)]">{c.title}</p>
+                    <p className="font-mono text-[11px] text-[var(--text-secondary)] mt-0.5">
+                      {c.org}
+                    </p>
+                  </button>
+                );
+              })}
             </div>
           </div>
-        </motion.div>
+
+          {/* Right: Commit Diff Card with subtle 3D page turn */}
+          <div className="lg:col-span-6 book-stage">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeCommit.hash}
+                initial={{ opacity: 0, rotateY: 22, transformOrigin: 'left center' }}
+                animate={{ opacity: 1, rotateY: 0 }}
+                exit={{ opacity: 0, rotateY: -22 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="book-page h-full bg-[var(--surface)]/95 backdrop-blur-sm border border-[var(--border)] p-6 md:p-7 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3 mb-5 font-mono text-xs">
+                    <span className="flex items-center gap-2 text-[var(--text-secondary)]">
+                      <FiGitCommit className="text-isaacblue" size={15} />
+                      commit <strong className="text-isaacblue">{activeCommit.hash}</strong>
+                    </span>
+                    <span className="px-2 py-0.5 border border-[var(--border)] text-[10px] tracking-widest text-[var(--text-primary)]">
+                      {activeCommit.status}
+                    </span>
+                  </div>
+
+                  <p className="font-mono text-xs text-isaacblue mb-1">{activeCommit.org}</p>
+                  <h3 className="text-2xl font-extrabold text-[var(--text-primary)] mb-1">
+                    {activeCommit.title}
+                  </h3>
+                  <p className="font-mono text-xs text-[var(--text-secondary)] mb-6">
+                    {activeCommit.period}
+                  </p>
+
+                  {/* Diff Block */}
+                  <div className="border border-[var(--border)] bg-[var(--background)]/75 p-4 mb-6">
+                    <div className="flex items-center justify-between border-b border-[var(--border)] pb-2 mb-3 font-mono text-[11px] text-[var(--text-secondary)]">
+                      <span>diff --git a/{activeCommit.file}</span>
+                      <span className="text-isaacblue">+{activeCommit.bullets.length} -0</span>
+                    </div>
+                    <ul className="space-y-2.5">
+                      {activeCommit.bullets.map((b, idx) => (
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2.5 text-sm text-[var(--text-primary)] leading-relaxed"
+                        >
+                          <span className="font-mono text-isaacblue font-bold shrink-0">+</span>
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--text-secondary)] block mb-2">
+                    FILES / TAGS CHANGED
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {activeCommit.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="font-mono text-xs px-2.5 py-1 border border-[var(--border)] bg-[var(--background)]/60 text-[var(--text-primary)]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+
+        {/* Organizations Strip */}
+        <div>
+          <div className="flex items-center gap-3 mb-5">
+            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--text-primary)] font-semibold">
+              Organizations &amp; Affiliations
+            </h3>
+            <div className="flex-1 h-[1px] bg-[var(--border)]" />
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {organizations.map((org) => {
+              const OrgIcon = org.icon;
+              return (
+                <div
+                  key={org.name}
+                  className="bg-[var(--surface)]/90 backdrop-blur-sm border border-[var(--border)] hover:border-isaacblue p-4 transition-colors flex items-start gap-3.5"
+                >
+                  <div className="w-9 h-9 border border-[var(--border)] bg-isaacblue/10 flex items-center justify-center text-isaacblue shrink-0">
+                    <OrgIcon size={17} />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-sm text-[var(--text-primary)]">{org.name}</h4>
+                    <p className="font-mono text-[11px] text-[var(--text-secondary)] mt-0.5 leading-relaxed">
+                      {org.role}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );

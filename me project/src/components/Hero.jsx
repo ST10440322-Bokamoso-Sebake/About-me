@@ -1,186 +1,153 @@
-import React, { useState } from 'react';
-import { FiArrowDown, FiGithub, FiLinkedin, FiDownload, FiChevronDown, FiExternalLink, FiBriefcase } from 'react-icons/fi';
-import { motion, AnimatePresence } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import profilePhotoImage from '../assets/images/hero-image2.jpg';
+import { FiGithub, FiLinkedin, FiArrowRight, FiArrowDown } from 'react-icons/fi';
 
 const Hero = () => {
-  const [cvDropdownOpen, setCvDropdownOpen] = useState(false);
-
-  const scrollToContact = () => {
-    const contactSection = document.querySelector('#contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth' });
+  const scrollTo = (selector) => {
+    const el = document.querySelector(selector);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center pt-28 pb-16 bg-white dark:bg-black">
-      {/* Background Gradients */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 -left-4 w-72 h-72 bg-isaacblue rounded-full mix-blend-multiply filter blur-3xl opacity-20 dark:opacity-30 animate-blob"></div>
-        <div className="absolute top-0 -right-4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 dark:opacity-30 animate-blob animation-delay-2000"></div>
-        <div className="absolute -bottom-8 left-20 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 dark:opacity-30 animate-blob animation-delay-4000"></div>
-      </div>
-
-      <div className="container mx-auto px-6 md:px-12 relative z-10 max-w-7xl">
-        <div className="flex flex-col-reverse md:flex-row items-center gap-12 md:gap-8">
-          
-          {/* Content */}
-          <motion.div 
-            className="flex-1 text-center md:text-left"
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
+    <section
+      id="home"
+      className="relative min-h-screen flex flex-col justify-center pt-24 pb-14 z-10"
+    >
+      <div className="container mx-auto px-5 md:px-10 max-w-7xl flex-1 flex items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center w-full">
+          {/* Left Editorial Column */}
+          <motion.div
+            className="lg:col-span-7 text-left"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
           >
-            <motion.div
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 font-bold text-sm mb-6 border border-purple-200 dark:border-purple-800/50"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-            >
-              <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
-              Actively seeking long-term opportunities
-            </motion.div>
+            {/* Status Badge */}
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 border border-[var(--border)] bg-[var(--surface)]/85 backdrop-blur-sm font-mono text-[11px] uppercase tracking-[0.18em] text-isaacblue mb-6">
+              <span className="w-2 h-2 bg-isaacblue animate-pulse" />
+              <span>CLASS OF MAY 2027 · FOCUSED ON DEGREE</span>
+            </div>
 
-            <motion.h1
-              className="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight leading-tight"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.8 }}
-            >
-              Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-isaacblue to-blue-600">Bokamoso Sebake</span>
-            </motion.h1>
+            {/* Terminal Prompt */}
+            <p className="font-mono text-xs md:text-sm text-[var(--text-secondary)] mb-3 tracking-wide">
+              boka@studio:~$ <span className="text-isaacblue">whoami</span>
+            </p>
 
-            <motion.h2
-              className="text-xl md:text-2xl font-medium text-gray-600 dark:text-gray-300 mb-6"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.8 }}
-            >
-              Student Head of IT | Computer Science
-            </motion.h2>
+            {/* Headline */}
+            <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.03] text-[var(--text-primary)] mb-5">
+              Hi, I am <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-isaacblue via-purple-400 to-yarnRose">
+                Bokamoso Sebake
+              </span>
+            </h1>
 
-            <motion.p
-              className="text-gray-600 dark:text-gray-400 text-lg mb-8 max-w-2xl mx-auto md:mx-0 leading-relaxed"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.8 }}
-            >
-              I'm a passionate individual who loves exploring the intersection of technology and creativity. 
-              When I'm not coding or studying, you'll find me pursuing my hobbies, spending time with animals, 
-              or working on personal projects that fuel my curiosity.
-            </motion.p>
+            {/* Subtitle */}
+            <p className="font-mono text-sm md:text-base text-[var(--text-secondary)] mb-6 leading-relaxed">
+              {'// '}BSc Computer Science (App Dev) · Full-Stack Developer &amp; Maker
+            </p>
 
-            <motion.div
-              className="flex flex-col sm:flex-row flex-wrap items-center justify-center md:justify-start gap-4 w-full"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.8 }}
-            >
-              <button 
-                onClick={scrollToContact} 
-                className="flex items-center justify-center gap-2 px-6 py-3 bg-isaacblue hover:bg-deepRose text-white rounded-lg font-medium transition-all shadow-lg shadow-isaacblue/30 hover:shadow-isaacblue/50 transform hover:-translate-y-1 w-full sm:w-auto"
+            <p className="text-[var(--text-secondary)] text-base md:text-lg max-w-xl mb-8 leading-relaxed bg-[var(--surface)]/65 dark:bg-transparent backdrop-blur-[2px] p-3 lg:p-0 border lg:border-0 border-[var(--border)]">
+              Building software, games, and woven craft at the intersection of code and creativity.
+              Former Student Head of IT — currently focused on completing my degree in{' '}
+              <strong className="text-[var(--text-primary)] font-semibold">May 2027</strong> and
+              growing personal projects rather than actively job hunting.
+            </p>
+
+            {/* Primary Bracketed Actions */}
+            <div className="flex flex-wrap items-center gap-3 mb-8">
+              <button
+                type="button"
+                onClick={() => scrollTo('#projects')}
+                className="inline-flex items-center gap-2 px-6 py-3.5 bg-isaacblue hover:bg-deepRose text-white font-mono text-xs md:text-sm font-semibold tracking-widest transition-all shadow-lg shadow-isaacblue/20"
               >
-                <FiBriefcase /> Hire Me
+                <span>[ VIEW WORK</span>
+                <FiArrowRight size={15} />
+                <span>]</span>
               </button>
 
-              {/* Interactive Resume Button */}
+              <button
+                type="button"
+                onClick={() => scrollTo('#contact')}
+                className="inline-flex items-center gap-2 px-6 py-3.5 border border-[var(--border)] bg-[var(--surface)]/85 hover:border-isaacblue text-[var(--text-primary)] hover:text-isaacblue font-mono text-xs md:text-sm font-semibold tracking-widest transition-all"
+              >
+                [ LET&apos;S CONNECT ]
+              </button>
+
               <Link
                 to="/resume"
-                className="flex items-center justify-center gap-2 px-6 py-3 border-2 border-isaacblue text-isaacblue hover:bg-isaacblue hover:text-white rounded-lg font-medium transition-all transform hover:-translate-y-1 w-full sm:w-auto"
+                className="inline-flex items-center gap-2 px-5 py-3.5 border border-[var(--border)] bg-[var(--surface)]/85 hover:border-isaacblue text-[var(--text-secondary)] hover:text-isaacblue font-mono text-xs md:text-sm tracking-widest transition-all"
               >
-                <FiExternalLink size={16} /> View Resume
+                [ PAGE-FLIP RESUME ]
               </Link>
+            </div>
 
-              {/* CV Download Dropdown */}
-              <div className="relative w-full sm:w-auto flex justify-center">
-                <button
-                  onClick={() => setCvDropdownOpen(!cvDropdownOpen)}
-                  onBlur={() => setTimeout(() => setCvDropdownOpen(false), 150)}
-                  className="flex items-center justify-center gap-2 px-4 py-3 text-gray-500 dark:text-gray-400 hover:text-isaacblue dark:hover:text-isaacblue rounded-lg font-medium transition-all w-full sm:w-auto"
+            {/* Metadata + Social Strip */}
+            <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-[var(--text-secondary)]">
+              <span className="px-2.5 py-1 border border-[var(--border)] bg-[var(--surface)]/80">
+                GRADUATION: MAY 2027
+              </span>
+              <span className="px-2.5 py-1 border border-[var(--border)] bg-[var(--surface)]/80">
+                STATUS: NOT JOB SEARCHING
+              </span>
+              <div className="flex items-center gap-2">
+                <a
+                  href="https://github.com/ST10440322-Bokamoso-Sebake"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                  className="w-8 h-8 border border-[var(--border)] bg-[var(--surface)]/80 flex items-center justify-center hover:border-isaacblue hover:text-isaacblue transition-colors"
                 >
-                  <FiDownload size={18} /> <FiChevronDown className={`transition-transform ${cvDropdownOpen ? 'rotate-180' : ''}`} />
-                </button>
-                <AnimatePresence>
-                  {cvDropdownOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.15 }}
-                      className="absolute top-full sm:bottom-full sm:top-auto sm:mb-2 mt-2 left-0 w-52 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl shadow-xl overflow-hidden z-[100]"
-                    >
-                      <a
-                        href="/Bokamoso_Sebake_General_Resume.pdf"
-                        download="Bokamoso_Sebake_CV.pdf"
-                        className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-purple-50 dark:hover:bg-purple-900/30 hover:text-isaacblue transition-colors"
-                      >
-                        <span className="text-red-500 font-bold text-xs bg-red-100 dark:bg-red-900/30 px-1.5 py-0.5 rounded">PDF</span>
-                        Download as PDF
-                      </a>
-                      <div className="border-t border-gray-100 dark:border-gray-800" />
-                      <a
-                        href="/Bokamoso_Sebake_General.docx"
-                        download="Bokamoso_Sebake_CV.docx"
-                        className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-purple-50 dark:hover:bg-purple-900/30 hover:text-isaacblue transition-colors"
-                      >
-                        <span className="text-blue-500 font-bold text-xs bg-blue-100 dark:bg-blue-900/30 px-1.5 py-0.5 rounded">DOCX</span>
-                        Download as Word
-                      </a>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-              
-              <div className="flex items-center gap-4 ml-2">
-                <a href="https://github.com/ST10440322-Bokamoso-Sebake" target="_blank" rel="noopener noreferrer" className="p-2 text-gray-500 hover:text-isaacblue dark:text-gray-400 dark:hover:text-isaacblue transition-colors">
-                  <FiGithub size={24} />
+                  <FiGithub size={15} />
                 </a>
-                <a href="https://www.linkedin.com/in/bokamoso-sebake" target="_blank" rel="noopener noreferrer" className="p-2 text-gray-500 hover:text-isaacblue dark:text-gray-400 dark:hover:text-isaacblue transition-colors">
-                  <FiLinkedin size={24} />
+                <a
+                  href="https://www.linkedin.com/in/bokamoso-sebake"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile"
+                  className="w-8 h-8 border border-[var(--border)] bg-[var(--surface)]/80 flex items-center justify-center hover:border-isaacblue hover:text-isaacblue transition-colors"
+                >
+                  <FiLinkedin size={15} />
                 </a>
               </div>
-            </motion.div>
+            </div>
           </motion.div>
 
-          {/* Visual/Image */}
+          {/* Right Column — Framing Reticle for the Live Unraveling Yarn Ball Canvas */}
           <motion.div
-            className="flex-1 relative max-w-md mx-auto md:max-w-none"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
+            className="lg:col-span-5 hidden lg:flex flex-col items-center justify-center relative min-h-[420px] pointer-events-none select-none"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.35, duration: 0.8 }}
           >
-            <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-96 md:h-96 mx-auto">
-              {/* Decorative rings */}
-              <div className="absolute inset-0 border-2 border-isaacblue/20 rounded-full animate-[spin_10s_linear_infinite]"></div>
-              <div className="absolute inset-4 border-2 border-dashed border-isaacblue/40 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
-              
-              {/* Profile image container */}
-              <div className="absolute inset-8 rounded-full overflow-hidden border-4 border-white dark:border-gray-800 shadow-2xl">
-                <img 
-                  src={profilePhotoImage} 
-                  alt="Bokamoso Sebake" 
-                  className="w-full h-full object-cover"
-                />
+            <div className="relative w-80 h-80 border border-dashed border-isaacblue/25 rounded-full flex items-center justify-center">
+              <div className="absolute -top-3 px-2 bg-[var(--background)] font-mono text-[10px] tracking-[0.22em] text-isaacblue">
+                SKEIN // YARN.CORE
               </div>
-              
-
+              <div className="absolute -bottom-3 px-2 bg-[var(--background)] font-mono text-[10px] tracking-[0.22em] text-[var(--text-secondary)]">
+                SCROLL TO UNRAVEL
+              </div>
             </div>
           </motion.div>
         </div>
       </div>
 
-      <motion.button
-        className="hidden md:block absolute bottom-6 left-1/2 transform -translate-x-1/2 text-gray-400 hover:text-isaacblue transition-colors"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 0.8 }}
-        onClick={() => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })}
-        aria-label="Scroll down"
-      >
-        <FiArrowDown size={32} className="animate-bounce" />
-      </motion.button>
+      {/* Bottom Scroll Prompt */}
+      <div className="flex flex-col items-center justify-center gap-2 pt-4">
+        <button
+          type="button"
+          onClick={() => scrollTo('#skills')}
+          aria-label="Scroll to unravel yarn"
+          className="flex flex-col items-center gap-2 text-[var(--text-secondary)] hover:text-isaacblue transition-colors group"
+        >
+          <div className="w-[1px] h-8 bg-gradient-to-b from-transparent via-isaacblue to-isaacblue/20" />
+          <span className="font-mono text-[10px] tracking-[0.35em] uppercase flex items-center gap-1.5">
+            SCROLL <FiArrowDown size={11} className="group-hover:translate-y-0.5 transition-transform" />
+          </span>
+        </button>
+      </div>
     </section>
   );
 };

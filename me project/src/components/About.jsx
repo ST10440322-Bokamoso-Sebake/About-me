@@ -1,101 +1,262 @@
 import React from 'react';
-import { FiUser, FiHeart, FiTarget, FiBook } from 'react-icons/fi';
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
+import profilePhotoImage from '../assets/images/hero-image2.jpg';
+
+const characteristics = [
+  { param: 'Degree', value: 'BSc Computer Science (App Dev)', notes: 'Emeris University' },
+  { param: 'Graduation', value: 'May 2027 (Expected)', notes: 'Currently studying' },
+  { param: 'Past Leadership', value: 'Student Head of IT (2024–2026)', notes: 'Term completed' },
+  { param: 'Work Status', value: 'Not actively job searching', notes: 'Focused on studies & builds' },
+  { param: 'Idle Mode', value: 'Crochet, Animals & Coffee', notes: 'Creative recharge' },
+];
+
+const leftPins = [
+  { num: 1, label: 'CS THEORY' },
+  { num: 2, label: 'CURIOSITY' },
+  { num: 3, label: 'CROCHET' },
+  { num: 4, label: 'EMPATHY' },
+];
+
+const rightPins = [
+  { num: 5, label: 'WEB APPS' },
+  { num: 6, label: 'SYSTEMS' },
+  { num: 7, label: 'GAMES' },
+  { num: 8, label: 'ART + CRAFT', highlight: true },
+];
 
 const About = () => {
-  const aboutCards = [
-    {
-      icon: <FiUser size={24} />,
-      title: 'Who I Am',
-      description: 'A passionate Computer Science student with a love for creativity, technology, and animals. I believe in the power of combining different interests to create something unique.'
-    },
-    {
-      icon: <FiBook size={24} />,
-      title: 'My Studies',
-      description: 'Currently pursuing Computer Science at Emeris University, where I\'m exploring programming, problem-solving, and the endless possibilities of technology.'
-    },
-    {
-      icon: <FiHeart size={24} />,
-      title: 'My Passions',
-      description: 'I love crochet as a creative outlet, spending time with animals, and exploring how technology can enhance traditional crafts and hobbies.'
-    },
-    {
-      icon: <FiTarget size={24} />,
-      title: 'My Values',
-      description: 'I value authenticity, continuous learning, creativity, and the importance of balancing work with personal interests and well-being.'
-    }
-  ];
-
   return (
-    <section id="about" className="py-20 bg-white dark:bg-dark scroll-mt-20">
-      <div className="container mx-auto px-6 md:px-12 max-w-7xl">
-        <motion.div
-          className="text-center md:text-left mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="flex items-center gap-4 mb-4 justify-center md:justify-start">
-            <span className="h-[2px] w-12 bg-isaacblue hidden md:block"></span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white tracking-tight">About Me</h2>
-          </div>
-          <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl">
-            Get to know the person behind the profile
+    <section id="about" className="relative z-10 py-20 scroll-mt-20">
+      <div className="container mx-auto px-5 md:px-10 max-w-7xl">
+        {/* Section Header */}
+        <div className="mb-10">
+          <p className="font-mono text-xs tracking-[0.25em] uppercase text-isaacblue mb-3">
+            / 04 — About
           </p>
-        </motion.div>
+          <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">
+            Creator Datasheet
+          </h2>
+        </div>
 
-        <div className="flex flex-col lg:flex-row gap-12">
-          <motion.div
-            className="flex-1"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <div className="bg-gray-50 dark:bg-darkCard rounded-2xl p-8 border border-gray-100 dark:border-gray-800 shadow-sm h-full">
-              <h3 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-isaacblue to-lavender mb-6">My Story</h3>
-              <div className="space-y-4 text-gray-600 dark:text-gray-300 leading-relaxed">
-                <p>
-                  I am <strong className="text-gray-900 dark:text-white font-semibold">Bokamoso Sebake</strong>, a dedicated Computer Science student. 
-                  I currently serve as the <strong className="text-gray-900 dark:text-white font-semibold">Student Head of IT in Computer Science</strong> and am a <strong className="text-gray-900 dark:text-white font-semibold">Voice member</strong>, 
-                  actively involved in leadership within my academic community.
-                </p>
-                <p>
-                  I'm someone who finds joy in the intersection of technology and leadership, and I believe that the best 
-                  innovations come from combining technical expertise with a strong collaborative vision.
-                </p>
-                <p>
-                  My journey has been shaped by a love for learning and creating. Whether I'm coding, working on a crochet project, 
-                  or spending time with animals, I approach everything with curiosity and dedication. I've learned that personal 
-                  growth comes from embracing all aspects of who you are, not just focusing on one area.
-                </p>
-                <p>
-                  As a student, I'm constantly exploring new technologies and concepts. I see Computer Science not just as a field 
-                  of study, but as a way of thinking that can be applied to solve problems in creative and innovative ways. This 
-                  mindset extends beyond the classroom and into everything I do.
-                </p>
+        {/* Datasheet Card (BS-27) */}
+        <div className="bg-[var(--surface)]/95 backdrop-blur-sm border border-[var(--border)] shadow-xl">
+          {/* Top Datasheet Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-[var(--border)] bg-[var(--background)]/70 font-mono text-xs">
+            <div className="flex items-center gap-3">
+              <span className="px-2.5 py-1 bg-isaacblue text-white font-bold tracking-wider">
+                BS-27
+              </span>
+              <span className="text-[var(--text-secondary)]">DATASHEET · REV 2026.12</span>
+            </div>
+            <div className="flex items-center gap-4">
+              <span className="inline-flex items-center gap-1.5 text-isaacblue font-semibold">
+                <span className="w-2 h-2 bg-isaacblue animate-pulse" />
+                STATUS: CLASS OF MAY 2027
+              </span>
+              <span className="hidden sm:inline text-[var(--text-secondary)]">MIDRAND, ZA</span>
+            </div>
+          </div>
+
+          {/* Datasheet Body */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 md:p-8">
+            {/* Left Column: Description, Features, Operating Table */}
+            <div className="lg:col-span-7 space-y-8">
+              <div>
+                <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-isaacblue font-bold mb-3">
+                  1 // General Description
+                </h3>
+                <div className="space-y-3 text-[var(--text-secondary)] text-sm md:text-base leading-relaxed">
+                  <p>
+                    I am <strong className="text-[var(--text-primary)] font-semibold">Bokamoso Sebake</strong>, a
+                    Computer Science undergraduate pursuing a{' '}
+                    <strong className="text-[var(--text-primary)] font-semibold">
+                      Bachelor of Computer Science in Application Development
+                    </strong>{' '}
+                    at Emeris University, with graduation scheduled for{' '}
+                    <strong className="text-[var(--text-primary)] font-semibold">May 2027</strong>.
+                  </p>
+                  <p>
+                    I previously served as the{' '}
+                    <strong className="text-[var(--text-primary)] font-semibold">
+                      Student Head of IT
+                    </strong>{' '}
+                    and have remained active as an{' '}
+                    <strong className="text-[var(--text-primary)] font-semibold">
+                      EMCCA Voice member
+                    </strong>
+                    . Today, I am stepping back from formal job hunting so I can focus deeply on completing my degree and crafting software, games, and handmade crochet projects.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-isaacblue font-bold mb-3">
+                  2 // Core Traits
+                </h3>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-[var(--text-primary)]">
+                  {[
+                    'Blends full-stack engineering with tactile handmade craft',
+                    'Past student leadership & peer technical mentorship',
+                    'Grounded, curious learner — loves animals & coffee',
+                    'Focused on graduating strong in May 2027',
+                  ].map((trait) => (
+                    <li
+                      key={trait}
+                      className="flex items-start gap-2.5 p-2.5 border border-[var(--border)] bg-[var(--background)]/50"
+                    >
+                      <span className="w-2 h-2 bg-isaacblue mt-1.5 shrink-0" />
+                      <span>{trait}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-isaacblue font-bold mb-3">
+                  3 // Operating Characteristics
+                </h3>
+                <div className="border border-[var(--border)] overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-[var(--border)] bg-[var(--background)]/80 font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">
+                        <th className="py-2.5 px-3">Parameter</th>
+                        <th className="py-2.5 px-3">Value</th>
+                        <th className="py-2.5 px-3 hidden sm:table-cell">Notes</th>
+                      </tr>
+                    </thead>
+                    <tbody className="text-xs md:text-sm divide-y divide-[var(--border)]">
+                      {characteristics.map((row) => (
+                        <tr key={row.param} className="hover:bg-[var(--background)]/40">
+                          <td className="py-2.5 px-3 font-mono text-xs text-[var(--text-secondary)]">
+                            {row.param}
+                          </td>
+                          <td className="py-2.5 px-3 font-semibold text-[var(--text-primary)]">
+                            {row.value}
+                          </td>
+                          <td className="py-2.5 px-3 font-mono text-xs text-[var(--text-secondary)] hidden sm:table-cell">
+                            {row.notes}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
-          </motion.div>
 
-          <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {aboutCards.map((card, index) => (
-              <motion.div
-                key={index}
-                className="bg-white dark:bg-darkCard rounded-2xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow group"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.6, delay: 0.1 * index }}
-              >
-                <div className="w-12 h-12 bg-purple-50 dark:bg-darkCard rounded-xl flex items-center justify-center text-isaacblue mb-6 group-hover:scale-110 transition-transform duration-300">
-                  {card.icon}
+            {/* Right Column: Portrait Specimen + 8-Pin Craft-Tech Diagram */}
+            <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+              {/* Portrait Specimen */}
+              <div className="border border-[var(--border)] bg-[var(--background)]/60 p-4">
+                <div className="flex items-center justify-between font-mono text-[10px] tracking-widest text-[var(--text-secondary)] mb-3">
+                  <span>FIG. 1 · PROFILE SPECIMEN</span>
+                  <span className="text-isaacblue">BOKAMOSO SEBAKE</span>
                 </div>
-                <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-3">{card.title}</h4>
-                <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{card.description}</p>
-              </motion.div>
-            ))}
+                <div className="relative aspect-square max-w-[260px] mx-auto border border-[var(--border)] overflow-hidden">
+                  <img
+                    src={profilePhotoImage}
+                    alt="Bokamoso Sebake"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+
+              {/* 8-Pin Stitch / IC Configuration */}
+              <div className="border border-[var(--border)] bg-[var(--background)]/60 p-5">
+                <p className="font-mono text-[10px] tracking-widest text-[var(--text-secondary)] text-center mb-4">
+                  FIG. 2 · CREATIVE-TECH PINOUT (TOP VIEW)
+                </p>
+
+                <div className="grid grid-cols-12 items-center gap-2">
+                  {/* IN Pins */}
+                  <div className="col-span-4 space-y-2.5">
+                    {leftPins.map((pin) => (
+                      <div key={pin.num} className="flex items-center justify-end gap-1.5 font-mono text-[10px]">
+                        <span className="text-[var(--text-secondary)] truncate">{pin.label}</span>
+                        <span className="px-1.5 py-0.5 border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)]">
+                          {pin.num}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Center Chip Body */}
+                  <div className="col-span-4 bg-[#140E24] dark:bg-black border border-isaacblue/60 text-white py-8 px-2 text-center flex flex-col items-center justify-center relative">
+                    <div className="w-3 h-3 rounded-full border border-isaacblue/60 mb-2" />
+                    <span className="font-mono text-xs font-bold tracking-widest text-lavender">
+                      BS-27
+                    </span>
+                    <span className="font-mono text-[9px] text-gray-400 mt-1">
+                      MAY 2027
+                    </span>
+                  </div>
+
+                  {/* OUT Pins */}
+                  <div className="col-span-4 space-y-2.5">
+                    {rightPins.map((pin) => (
+                      <div key={pin.num} className="flex items-center justify-start gap-1.5 font-mono text-[10px]">
+                        <span
+                          className={`px-1.5 py-0.5 border ${
+                            pin.highlight
+                              ? 'border-isaacblue bg-isaacblue text-white'
+                              : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)]'
+                          }`}
+                        >
+                          {pin.num}
+                        </span>
+                        <span
+                          className={`truncate ${
+                            pin.highlight ? 'text-isaacblue font-semibold' : 'text-[var(--text-secondary)]'
+                          }`}
+                        >
+                          {pin.label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-[var(--border)] text-center font-mono text-[10px] text-[var(--text-secondary)]">
+                  GND · COFFEE &amp; ANIMALS
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Datasheet Footer */}
+          <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-t border-[var(--border)] bg-[var(--background)]/70 font-mono text-xs">
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href="https://github.com/ST10440322-Bokamoso-Sebake"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[var(--border)] hover:border-isaacblue hover:text-isaacblue transition-colors"
+              >
+                <FiGithub size={13} /> GITHUB
+              </a>
+              <a
+                href="https://www.linkedin.com/in/bokamoso-sebake"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[var(--border)] hover:border-isaacblue hover:text-isaacblue transition-colors"
+              >
+                <FiLinkedin size={13} /> LINKEDIN
+              </a>
+              <a
+                href="mailto:bokamoso27sebake@gmail.com"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[var(--border)] hover:border-isaacblue hover:text-isaacblue transition-colors"
+              >
+                <FiMail size={13} /> EMAIL
+              </a>
+              <Link
+                to="/resume"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-isaacblue text-white hover:bg-deepRose transition-colors"
+              >
+                INTERACTIVE RESUME
+              </Link>
+            </div>
+            <span className="text-[var(--text-secondary)]">BS-27 · PAGE 1 OF 1</span>
           </div>
         </div>
       </div>

@@ -1,111 +1,123 @@
 import React from 'react';
-import { FiCode, FiUsers, FiPenTool, FiTrendingUp } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 
+const skillGroups = [
+  {
+    name: 'Interface',
+    items: [
+      { code: 'RC', label: 'React' },
+      { code: 'NX', label: 'Next.js' },
+      { code: 'TS', label: 'TypeScript' },
+      { code: 'JS', label: 'JavaScript' },
+      { code: 'TW', label: 'Tailwind CSS' },
+      { code: 'FM', label: 'Framer Motion' },
+    ],
+  },
+  {
+    name: 'Systems & Mobile',
+    items: [
+      { code: 'C#', label: 'C#' },
+      { code: '.N', label: 'ASP.NET Core' },
+      { code: 'BZ', label: 'Blazor' },
+      { code: 'KT', label: 'Kotlin' },
+      { code: 'RM', label: 'Android Room' },
+      { code: 'GF', label: 'GoF Patterns' },
+    ],
+  },
+  {
+    name: 'Data & Cloud',
+    items: [
+      { code: 'SQ', label: 'SQL Server' },
+      { code: 'EF', label: 'EF Core' },
+      { code: 'SB', label: 'Supabase' },
+      { code: 'VC', label: 'Vercel & Netlify' },
+    ],
+  },
+  {
+    name: 'Games & Craft',
+    items: [
+      { code: 'GD', label: 'Godot 4.6' },
+      { code: 'GS', label: 'GDScript' },
+      { code: 'CV', label: 'HTML5 Canvas' },
+      { code: 'CR', label: 'Crochet Design' },
+    ],
+  },
+  {
+    name: 'Leadership & Process',
+    items: [
+      { code: 'AG', label: 'Agile / Scrum' },
+      { code: 'GT', label: 'Git & GitHub' },
+      { code: 'PM', label: 'Peer Mentoring' },
+      { code: 'PS', label: 'Public Speaking' },
+    ],
+  },
+];
+
 const Skills = () => {
-  const skillCategories = [
-    {
-      icon: <FiCode size={24} />,
-      title: 'Technical Mastery',
-      colorClass: 'text-isaacblue bg-purple-50 dark:bg-purple-900/30',
-      skills: [
-        'Advanced Programming',
-        'Data Structures & Algorithms',
-        'Web Development',
-        'Database Management',
-        'API Integration'
-      ]
-    },
-    {
-      icon: <FiUsers size={24} />,
-      title: 'IT Leadership',
-      colorClass: 'text-purple-600 bg-purple-50 dark:bg-purple-900/30',
-      skills: [
-        'Team Management',
-        'Strategic Planning',
-        'IT Operations',
-        'Conflict Resolution',
-        'Student Advocacy'
-      ]
-    },
-    {
-      icon: <FiTrendingUp size={24} />,
-      title: 'Professional Skills',
-      colorClass: 'text-fuchsia-500 bg-fuchsia-50 dark:bg-fuchsia-900/30',
-      skills: [
-        'Active Leadership',
-        'Public Speaking',
-        'Critical Thinking',
-        'Project Management',
-        'Community Engagement'
-      ]
-    },
-    {
-      icon: <FiPenTool size={24} />,
-      title: 'Creative Interests',
-      colorClass: 'text-violet-500 bg-violet-50 dark:bg-violet-900/30',
-      skills: [
-        'Crochet Design',
-        'Pattern Innovation',
-        'Artistic Expression',
-        'Creative Problem Solving',
-        'Handmade Crafting'
-      ]
-    }
-  ];
+  let runningIndex = 0;
 
   return (
-    <section id="skills" className="py-20 bg-white dark:bg-black scroll-mt-20">
-      <div className="container mx-auto px-6 md:px-12 max-w-7xl">
-        <motion.div
-          className="text-center md:text-left mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="flex items-center gap-4 mb-4 justify-center md:justify-start">
-            <span className="h-[2px] w-12 bg-isaacblue hidden md:block"></span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white tracking-tight">Skills & Abilities</h2>
-          </div>
-          <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl">
-            A mix of technical knowledge and personal strengths
+    <section id="skills" className="relative z-10 py-20 scroll-mt-20">
+      <div className="container mx-auto px-5 md:px-10 max-w-7xl">
+        {/* Section Header */}
+        <div className="mb-12">
+          <p className="font-mono text-xs tracking-[0.25em] uppercase text-isaacblue mb-3">
+            / 01 — Stack
           </p>
-        </motion.div>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">
+              Skills &amp; Technologies
+            </h2>
+            <p className="font-mono text-xs text-[var(--text-secondary)]">
+              24 CAPABILITIES INDEXED · CODE + CRAFT
+            </p>
+          </div>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {skillCategories.map((category, categoryIndex) => (
-            <motion.div
-              key={categoryIndex}
-              className="bg-gray-50 dark:bg-darkCard rounded-2xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow group"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: categoryIndex * 0.1 }}
-            >
-              <div className="flex items-center gap-4 mb-6">
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 ${category.colorClass}`}>
-                  {category.icon}
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white">{category.title}</h3>
+        {/* Categorized Numbered Grid */}
+        <div className="space-y-10">
+          {skillGroups.map((group) => (
+            <div key={group.name}>
+              <div className="flex items-center gap-3 mb-4">
+                <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--text-primary)] font-semibold">
+                  {group.name}
+                </h3>
+                <span className="font-mono text-xs text-isaacblue">
+                  [ {String(group.items.length).padStart(2, '0')} ]
+                </span>
+                <div className="flex-1 h-[1px] bg-[var(--border)]" />
               </div>
 
-              <ul className="space-y-3">
-                {category.skills.map((skill, skillIndex) => (
-                  <motion.li
-                    key={skillIndex}
-                    className="flex items-center gap-3 text-gray-600 dark:text-gray-400 text-sm"
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: skillIndex * 0.1 }}
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-isaacblue/50"></span>
-                    {skill}
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                {group.items.map((skill, idx) => {
+                  runningIndex += 1;
+                  const numStr = String(runningIndex).padStart(2, '0');
+                  return (
+                    <motion.div
+                      key={skill.label}
+                      initial={{ opacity: 0, y: 14 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: '-40px' }}
+                      transition={{ duration: 0.35, delay: idx * 0.04 }}
+                      className="group bg-[var(--surface)]/90 backdrop-blur-sm border border-[var(--border)] hover:border-isaacblue p-4 transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between min-h-[112px]"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-[11px] text-[var(--text-secondary)] group-hover:text-isaacblue transition-colors">
+                          {numStr}
+                        </span>
+                        <span className="font-mono text-xs font-bold px-1.5 py-0.5 border border-[var(--border)] text-isaacblue bg-isaacblue/5">
+                          {skill.code}
+                        </span>
+                      </div>
+
+                      <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] mt-4">
+                        {skill.label}
+                      </p>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
           ))}
         </div>
       </div>

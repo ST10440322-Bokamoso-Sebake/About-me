@@ -1,8 +1,8 @@
-# Bokamoso Sebake | Student Head of IT & Voice Member
+# Bokamoso Sebake | Computer Science & Creative Portfolio
 
-Welcome to my professional portfolio repository. I am a dedicated **Computer Science Student** based in Midrand, South Africa, currently serving as the **Student Head of IT in Computer Science** and an active **Voice Member** in leadership.
+Welcome to my personal portfolio repository. I am a **Bachelor of Computer Science in Application Development** student (expected graduation **May 2027**) and **Former Student Head of IT**, exploring the intersection of technology, software development, and creativity.
 
-This project showcases my journey at the intersection of technology, leadership, and creativity.
+This project showcases my journey, projects, skills, and interactive resume.
 
 ## 🚀 Featured Projects
 

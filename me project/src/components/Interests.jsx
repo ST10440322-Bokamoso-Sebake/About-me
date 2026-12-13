@@ -2,116 +2,99 @@ import React from 'react';
 import { FiCode, FiHeart, FiCamera, FiMusic, FiBookOpen, FiCoffee } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 
+const interests = [
+  {
+    icon: FiCode,
+    title: 'Programming',
+    description: 'Exploring new languages, game logic, and creative systems that solve real problems.',
+  },
+  {
+    icon: FiHeart,
+    title: 'Crochet',
+    description: 'Handmade textile design and stitch patterns — the creative counterpart to clean software architecture.',
+  },
+  {
+    icon: FiCamera,
+    title: 'Photography',
+    description: 'Capturing quiet details, product photography for BYM, and everyday visual stories.',
+  },
+  {
+    icon: FiMusic,
+    title: 'Music & Voice',
+    description: 'Singing with EMCCA Voice Ensemble and finding inspiration across diverse genres.',
+  },
+  {
+    icon: FiBookOpen,
+    title: 'Reading',
+    description: 'Books on technology, personal growth, design craft, and imaginative storytelling.',
+  },
+  {
+    icon: FiCoffee,
+    title: 'Coffee & Cafés',
+    description: 'A warm cup beside a laptop or crochet hook — one of my favorite simple rituals.',
+  },
+];
+
+const personalFacts = [
+  'Animal lover — I have a soft spot for all kinds of animals',
+  'Always curious — constantly picking up new ideas and skills',
+  'Creative problem solver — bridging handmade craft and code',
+  'Balance seeker — prioritizing healthy rhythms while finishing my degree',
+];
+
 const Interests = () => {
-  const interests = [
-    {
-      icon: <FiCode size={24} />,
-      title: 'Programming',
-      description: 'I love exploring new programming languages and building projects that solve real problems.',
-      colorClass: 'text-purple-500 bg-purple-50 dark:bg-purple-900/30'
-    },
-    {
-      icon: <FiHeart size={24} />,
-      title: 'Crochet',
-      description: 'A creative hobby that allows me to make beautiful handmade items and express my artistic side.',
-      colorClass: 'text-purple-500 bg-purple-50 dark:bg-purple-900/30'
-    },
-    {
-      icon: <FiCamera size={24} />,
-      title: 'Photography',
-      description: 'Capturing moments and finding beauty in everyday life through the lens of a camera.',
-      colorClass: 'text-purple-500 bg-purple-50 dark:bg-purple-900/30'
-    },
-    {
-      icon: <FiMusic size={24} />,
-      title: 'Music',
-      description: 'Music is a big part of my life - I enjoy discovering new artists and genres that inspire me.',
-      colorClass: 'text-purple-500 bg-purple-50 dark:bg-purple-900/30'
-    },
-    {
-      icon: <FiBookOpen size={24} />,
-      title: 'Reading',
-      description: 'I love reading books about technology, personal development, and creative pursuits.',
-      colorClass: 'text-fuchsia-500 bg-fuchsia-50 dark:bg-fuchsia-900/30'
-    },
-    {
-      icon: <FiCoffee size={24} />,
-      title: 'Coffee & Cafés',
-      description: 'Enjoying a good cup of coffee while working or studying is one of my favorite simple pleasures.',
-      colorClass: 'text-violet-500 bg-violet-50 dark:bg-violet-900/30'
-    }
-  ];
-
-  const personalFacts = [
-    'Animal lover - I have a soft spot for all kinds of animals',
-    'Always curious - I love learning about new topics and ideas',
-    'Creative problem solver - I enjoy finding unique solutions',
-    'Balance seeker - I believe in maintaining a healthy work-life balance'
-  ];
-
   return (
-    <section id="interests" className="py-20 bg-white dark:bg-black scroll-mt-20">
-      <div className="container mx-auto px-6 md:px-12 max-w-7xl">
-        <motion.div
-          className="text-center md:text-left mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="flex items-center gap-4 mb-4 justify-center md:justify-start">
-            <span className="h-[2px] w-12 bg-isaacblue hidden md:block"></span>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white tracking-tight">Interests & Hobbies</h2>
-          </div>
-          <p className="text-gray-600 dark:text-gray-400 text-lg max-w-2xl">
-            The things that make me who I am outside of the code
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-          {interests.map((interest, index) => (
-            <motion.div
-              key={index}
-              className="bg-gray-50 dark:bg-darkCard rounded-2xl p-6 border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow group"
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-            >
-              <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 ${interest.colorClass}`}>
-                {interest.icon}
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">{interest.title}</h3>
-              <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{interest.description}</p>
-            </motion.div>
-          ))}
+    <section id="interests" className="relative z-10 py-16 scroll-mt-20">
+      <div className="container mx-auto px-5 md:px-10 max-w-7xl">
+        <div className="flex items-center gap-3 mb-8">
+          <span className="font-mono text-xs uppercase tracking-[0.22em] text-isaacblue font-semibold">
+            {'// '}Beyond Code — Interests &amp; Hobbies
+          </span>
+          <div className="flex-1 h-[1px] bg-[var(--border)]" />
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
-          <div className="bg-purple-50 dark:bg-darkCard rounded-2xl p-8 border border-purple-100 dark:border-gray-800 shadow-sm max-w-4xl mx-auto">
-            <h3 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-isaacblue to-lavender mb-6 text-center">A Few Things About Me</h3>
-            <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {personalFacts.map((fact, index) => (
-                <motion.li
-                  key={index}
-                  className="flex items-center gap-3 bg-white dark:bg-black p-4 rounded-xl border border-gray-100 dark:border-gray-800"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                >
-                  <span className="text-xl">✨</span>
-                  <span className="text-gray-700 dark:text-gray-300 text-sm font-medium">{fact}</span>
-                </motion.li>
-              ))}
-            </ul>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+          {interests.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.4, delay: idx * 0.05 }}
+                className="bg-[var(--surface)]/90 backdrop-blur-sm border border-[var(--border)] hover:border-isaacblue p-5 transition-all group"
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-9 h-9 border border-[var(--border)] bg-isaacblue/10 flex items-center justify-center text-isaacblue group-hover:bg-isaacblue group-hover:text-white transition-colors">
+                    <Icon size={17} />
+                  </div>
+                  <h3 className="font-bold text-base text-[var(--text-primary)]">{item.title}</h3>
+                </div>
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                  {item.description}
+                </p>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        <div className="bg-[var(--surface)]/90 backdrop-blur-sm border border-[var(--border)] p-6">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-isaacblue mb-4">
+            QUICK FACTS // PERSONAL NOTES
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {personalFacts.map((fact) => (
+              <div
+                key={fact}
+                className="flex items-center gap-3 p-3 border border-[var(--border)] bg-[var(--background)]/60 text-sm text-[var(--text-primary)]"
+              >
+                <span className="font-mono text-isaacblue font-bold">✦</span>
+                <span>{fact}</span>
+              </div>
+            ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

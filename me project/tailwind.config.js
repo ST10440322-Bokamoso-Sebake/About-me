@@ -7,18 +7,22 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        isaacblue: '#8B5CF6',   // Vivid Purple (replaces Hot pink)
-        isaactext: '#9ca3af',
-        dark: '#0A001A',         // Deep purple-black (dark mode bg)
-        darkCard: '#1D0B3B',     // Dark purple (dark mode cards)
-        lavender: '#C4B5FD',     // Violet 300
-        roseGold: '#D8B4E2',     // Soft Lilac
+        isaacblue: '#7C3AED',   // Vivid Violet
+        isaactext: '#6B6478',
+        cream: '#FAF7F2',        // Warm editorial parchment (light mode bg)
+        creamCard: '#FFFFFF',
+        dark: '#090610',         // Deep obsidian (dark mode bg)
+        darkCard: '#120B1E',     // Dark obsidian-violet card
+        lavender: '#C084FC',     // Purple 400
+        roseGold: '#E879F9',     // Fuchsia glow
+        yarnRose: '#D97706',     // Warm amber/copper secondary accent
         blush: '#E9D5FF',        // Purple 200
-        deepRose: '#6D28D9',     // Violet 700
+        deepRose: '#5B21B6',     // Deep Violet
         glow: '#A855F7',         // Purple 500
       },
       fontFamily: {
-        sans: ['Quicksand', 'Inter', 'sans-serif'],
+        sans: ['Manrope', 'Inter', 'sans-serif'],
+        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
         serif: ['Playfair Display', 'Georgia', 'serif'],
       },
       keyframes: {

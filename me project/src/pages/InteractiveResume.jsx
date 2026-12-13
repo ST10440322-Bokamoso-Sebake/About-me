@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FiArrowLeft, FiDownload, FiX, FiUser, FiBook, FiBriefcase,
-  FiStar, FiCode, FiMail, FiPhone, FiGithub, FiInstagram
+  FiStar, FiCode, FiMail, FiPhone, FiGithub, FiInstagram, FiLinkedin
 } from 'react-icons/fi';
 import { FaTiktok } from 'react-icons/fa';
 
@@ -13,26 +13,27 @@ import { FaTiktok } from 'react-icons/fa';
 const resumeData = {
   profile: {
     name: 'Bokamoso Sebake',
-    title: 'Computer Science Student · IT Leader · Developer',
+    title: 'Computer Science Student (Class of May 2027) · Developer · Creative',
     tagline: 'Building digital worlds one line at a time — with creativity, curiosity, and a whole lot of heart.',
     email: 'bokamoso27sebake@gmail.com',
     phone: '079 320 0067',
     github: 'https://github.com/ST10440322-Bokamoso-Sebake',
+    linkedin: 'https://www.linkedin.com/in/bokamoso-sebake',
     instagram: 'https://www.instagram.com/bokamoso1127?igsh=aHA4dDkzem1tbHhu',
     tiktok: 'https://www.tiktok.com/@rainbow27ghost',
     whatsapp: 'https://wa.me/27793200067',
   },
   education: [
     {
-      degree: 'Bachelor of Computer Science',
+      degree: 'Bachelor of Computer Science in Application Development',
       institution: 'Emeris University',
-      period: '2023 – Present',
-      status: 'In Progress',
+      period: '2023 – May 2027 (Expected)',
+      status: 'Graduating May 2027',
       highlights: [
-        'Student Head of IT (elected leadership role)',
-        'Focus areas: Programming, Data Structures, Game Dev, Full-Stack',
-        'Organised student IT initiatives and workshops',
-        'Academic engagement through technology-driven projects',
+        'Expected Graduation: May 2027',
+        'Former Student Head of IT (elected student leadership role)',
+        'Focus areas: Application Development, Systems Architecture, Game Dev & Full-Stack',
+        'Organised student IT initiatives, peer mentorship, and workshops',
       ],
     },
   ],
@@ -40,27 +41,39 @@ const resumeData = {
     {
       title: 'Student Head of IT',
       org: 'Emeris University',
-      period: '2024 – Present',
-      type: 'Leadership',
+      period: '2024 – 2026',
+      type: 'Former Leadership',
       color: '#E91E8C',
       bullets: [
-        'Lead technology strategy for the student IT department',
-        'Mentor peers in programming, web dev, and problem-solving',
-        'Organise hackathons, coding sessions, and tech events',
-        'Bridge between students and academic IT needs',
+        'Led technology strategy and initiatives for the student IT community',
+        'Mentored peers in programming, web development, and problem-solving',
+        'Organised hackathons, coding sessions, and student tech events',
+        'Served as a bridge between students and academic IT needs',
       ],
     },
     {
-      title: 'Freelance Full-Stack Developer',
-      org: 'Self-Employed',
-      period: '2024 – Present',
-      type: 'Freelance',
+      title: 'Project Lead — Digital Platform Alternatives',
+      org: 'Patch-Up SA',
+      period: '2026 – Present',
+      type: 'Collaboration',
       color: '#A855F7',
       bullets: [
-        'Built and deployed production websites for real clients',
-        'Imela Projects — electrical solutions platform (React, Vercel)',
-        'BMZtrial1 — business online presence website',
-        'Design, development, and deployment end-to-end',
+        'Spearheading sprint cycles to design and prototype digital platform alternatives',
+        'Architecting a volunteer donation portal and Graduate Development Programme tracker',
+        'Collaborating with cross-functional stakeholders on agile delivery',
+      ],
+    },
+    {
+      title: 'Full-Stack & Mobile Developer',
+      org: 'Independent & Personal Builds',
+      period: '2024 – Present',
+      type: 'Projects',
+      color: '#C084FC',
+      bullets: [
+        'Built Imela Projects electrical solutions platform (React, Vercel)',
+        'Engineered Global Logistic Management System (ASP.NET Core MVC, EF Core, SQL Server)',
+        'Developed Hybrid Virtual Pet & Match-3 Android game (Kotlin, Android Room)',
+        'Founded BokaMarket & Boka\'s Yarn Market (ASP.NET/Blazor & Next.js)',
       ],
     },
     {
@@ -68,7 +81,7 @@ const resumeData = {
       org: 'Fusion Studio GameForge',
       period: '2024 – Present',
       type: 'Collaboration',
-      color: '#C084FC',
+      color: '#F472B6',
       bullets: [
         'Co-developed Collision Point — 3D deep-space runner (Godot 4.6)',
         'Implemented procedural generation and adaptive difficulty',
@@ -93,26 +106,26 @@ const resumeData = {
   skills: {
     technical: [
       { name: 'JavaScript / TypeScript', level: 85 },
-      { name: 'React & Next.js', level: 82 },
+      { name: 'React & Next.js', level: 84 },
       { name: 'HTML & CSS / Tailwind', level: 90 },
+      { name: 'C# / ASP.NET Core & Blazor', level: 76 },
+      { name: 'Kotlin & Android Room', level: 74 },
+      { name: 'SQL Server & EF Core', level: 75 },
       { name: 'Godot / GDScript', level: 72 },
-      { name: 'C# / ASP.NET Core', level: 65 },
-      { name: 'Python', level: 68 },
-      { name: 'SQL & Databases', level: 70 },
-      { name: 'Git & GitHub', level: 80 },
+      { name: 'Git & GitHub', level: 82 },
     ],
-    soft: ['Leadership', 'Team Mentoring', 'Creative Problem Solving', 'Project Management', 'Public Speaking', 'Adaptability', 'Collaboration', 'Time Management'],
-    tools: ['VS Code', 'Figma', 'Vercel', 'Netlify', 'GitHub', 'Godot Engine', 'Supabase', 'Clerk'],
+    soft: ['Leadership', 'Team Mentoring', 'Creative Problem Solving', 'Agile / Scrum Delivery', 'Public Speaking', 'Adaptability', 'Collaboration', 'Time Management'],
+    tools: ['VS Code', 'Figma', 'Vercel', 'Netlify', 'GitHub', 'Godot Engine', 'Docker', 'Supabase'],
   },
   projects: [
     { title: 'Binary Breakout', subtitle: 'Educational Game', tech: 'JS · Canvas', link: 'https://binarybreakout.netlify.app/', color: '#E91E8C' },
     { title: 'Collision Point', subtitle: '3D Space Runner', tech: 'Godot 4.6 · GDScript', color: '#A855F7' },
     { title: 'Imela Projects', subtitle: 'Client Website', tech: 'React · Vercel', link: 'https://imela-projects.vercel.app/', color: '#C084FC' },
     { title: 'BokaMarket', subtitle: 'E-Commerce Platform', tech: 'ASP.NET · Blazor · C#', link: 'https://bym-xi.vercel.app', color: '#E8A598' },
-    { title: "Boka's Yarn Market", subtitle: 'Full-Stack Store', tech: 'Next.js · Clerk · Supabase', color: '#FF6B9D' },
-    { title: 'Library System', subtitle: 'Desktop Application', tech: 'Database · GUI · REST API', color: '#F9A8D4' },
-    { title: 'fittrackerAI', subtitle: 'AI Fitness App', tech: 'AI/ML · Hackathon', color: '#DDD6FE' },
-    { title: 'BMZtrial1', subtitle: 'Business Website', tech: 'Web Development', color: '#E91E8C' },
+    { title: 'Global Logistic System', subtitle: 'Enterprise Portal', tech: 'ASP.NET Core · SQL Server', color: '#FF6B9D' },
+    { title: 'Virtual Pet & Match-3', subtitle: 'Hybrid Mobile App', tech: 'Kotlin · Android Room', color: '#F9A8D4' },
+    { title: "Boka's Yarn Market", subtitle: 'Full-Stack Store', tech: 'Next.js · Clerk · Supabase', color: '#DDD6FE' },
+    { title: 'Library System', subtitle: 'Desktop Application', tech: 'Database · GUI · REST API', color: '#C084FC' },
   ],
 };
 
@@ -184,8 +197,8 @@ const ProfileSection = () => (
       <div>
         <div className="flex flex-col sm:flex-row sm:items-center gap-3">
           <h3 className="text-2xl font-bold text-white font-serif">{resumeData.profile.name}</h3>
-          <span className="inline-block px-3 py-1 bg-green-500/20 text-green-400 border border-green-500/30 rounded-full text-xs font-bold tracking-wide">
-            AVAILABLE FOR HIRE
+          <span className="inline-block px-3 py-1 bg-purple-500/20 text-purple-300 border border-purple-400/30 rounded-full text-xs font-bold tracking-wide">
+            CLASS OF MAY 2027
           </span>
         </div>
         <p className="text-purple-300 font-medium mt-1">{resumeData.profile.title}</p>
@@ -197,6 +210,7 @@ const ProfileSection = () => (
         { icon: FiMail, label: resumeData.profile.email, href: `mailto:${resumeData.profile.email}` },
         { icon: FiPhone, label: resumeData.profile.phone, href: `tel:+27793200067` },
         { icon: FiGithub, label: 'GitHub Portfolio', href: resumeData.profile.github },
+        { icon: FiLinkedin, label: 'LinkedIn Profile', href: resumeData.profile.linkedin },
         { icon: FiInstagram, label: '@bokamoso1127', href: resumeData.profile.instagram },
         { icon: FaTiktok, label: '@rainbow27ghost', href: resumeData.profile.tiktok },
       ].map((item, i) => (
@@ -498,13 +512,13 @@ const InteractiveResume = () => {
                 className="absolute top-full right-0 mt-2 w-52 rounded-2xl overflow-hidden shadow-xl border border-purple-500/20 z-50"
                 style={{ background: 'rgba(22, 15, 40, 0.95)', backdropFilter: 'blur(16px)' }}
               >
-                <a href="/Bokamoso_Sebake_General_Resume.pdf" download="Bokamoso_Sebake_CV.pdf"
+                <a href={`${process.env.PUBLIC_URL}/Bokamoso_Sebake_General_Resume.pdf`} download="Bokamoso_Sebake_CV.pdf"
                   className="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:bg-purple-500/20 hover:text-purple-300 transition-colors">
                   <span className="text-red-400 font-bold text-xs bg-red-900/40 px-1.5 py-0.5 rounded">PDF</span>
                   Download as PDF
                 </a>
                 <div className="border-t border-white/5" />
-                <a href="/Bokamoso_Sebake_General.docx" download="Bokamoso_Sebake_CV.docx"
+                <a href={`${process.env.PUBLIC_URL}/Bokamoso_Sebake_General.docx`} download="Bokamoso_Sebake_CV.docx"
                   className="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:bg-purple-500/20 hover:text-purple-300 transition-colors">
                   <span className="text-blue-400 font-bold text-xs bg-blue-900/40 px-1.5 py-0.5 rounded">DOCX</span>
                   Download as Word
@@ -555,7 +569,7 @@ const InteractiveResume = () => {
               </h1>
 
               <p className="text-gray-400 text-lg mb-12 max-w-md mx-auto leading-relaxed">
-                Computer Science Student · IT Leader · Developer
+                Computer Science Student · Class of May 2027 · Developer
               </p>
 
               <motion.button

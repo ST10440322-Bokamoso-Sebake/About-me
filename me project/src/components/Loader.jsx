@@ -8,17 +8,24 @@ const Loader = ({ finishLoading }) => {
     setIsMounted(true);
     const timeout = setTimeout(() => {
       finishLoading();
-    }, 2500);
+    }, 650);
     return () => clearTimeout(timeout);
   }, [finishLoading]);
 
   return (
-    <div className={`loading-container ${isMounted ? 'opacity-100' : 'opacity-0'} transition-opacity duration-500 bg-white dark:bg-black fixed inset-0 z-[9999] flex flex-col items-center justify-center`}>
-      <div className="loading-logo bg-isaacblue rounded-lg flex items-center justify-center shadow-lg w-32 h-32 animate-[breathing_1.8s_ease-in-out_infinite]">
-        <span className="text-white font-bold text-5xl tracking-wider font-sans">BS</span>
+    <div
+      className={`loading-container ${
+        isMounted ? 'opacity-100' : 'opacity-0'
+      } transition-opacity duration-300 bg-[#FAF7F2] dark:bg-[#090610] fixed inset-0 z-[9999] flex flex-col items-center justify-center`}
+    >
+      <div className="border border-isaacblue bg-isaacblue/10 px-6 py-4 flex items-center gap-3">
+        <span className="font-mono text-lg font-bold tracking-widest text-[var(--text-primary)]">
+          [ BOKAMOSO.SEBAKE ]
+        </span>
+        <span className="inline-block w-2.5 h-5 bg-isaacblue animate-cursor" />
       </div>
-      <p className="text-base text-isaactext mt-6 font-sans animate-pulse">
-        Please wait while the portfolio loads.
+      <p className="font-mono text-xs tracking-[0.25em] uppercase text-[var(--text-secondary)] mt-4">
+        UNRAVELING PORTFOLIO...
       </p>
     </div>
   );
